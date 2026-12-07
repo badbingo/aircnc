@@ -1,0 +1,17 @@
+{
+  "name": "aircnc",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @aircnc/web dev",
+    "build:web": "pnpm --filter @aircnc/web build",
+    "test:web": "pnpm --filter @aircnc/web test",
+    "test:rls": "node scripts/test-rls.mjs",
+    "typecheck:web": "pnpm --filter @aircnc/web typecheck",
+    "contracts:generate": "pnpm --filter @aircnc/web contracts:generate"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

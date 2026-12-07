@@ -1,0 +1,40 @@
+openapi: 3.1.0
+info:
+  title: Aircnc API
+  version: 0.1.0
+  description: Initial public contract for the Aircnc MVP. Authenticated domain endpoints are added in subsequent tasks.
+servers:
+  - url: http://127.0.0.1:54321/functions/v1
+    description: Local Supabase Edge Functions
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Return service health and contract version
+      security: []
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - service
+        - contractVersion
+      properties:
+        status:
+          type: string
+          const: ok
+        service:
+          type: string
+          const: aircnc-api
+        contractVersion:
+          type: string
+          example: 0.1.0

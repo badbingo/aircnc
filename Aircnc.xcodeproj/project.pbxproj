@@ -1,0 +1,684 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		07A8B806545AF6F2B15672AA /* HPComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 391480BF2B3292798DDBABE3 /* HPComponents.swift */; };
+		1755D4C018AEA5104CAF4342 /* AircncApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76AA74E2434943C7F3D6DA0 /* AircncApp.swift */; };
+		1E6CD9D1F1B9864605704E38 /* HPTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F22F6EEDB95AD855FA616A /* HPTheme.swift */; };
+		263DD2B117B6088B68013448 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73903457B1DA60647D057BF1 /* WelcomeView.swift */; };
+		3ECA70A1684AAFF280464338 /* DesignGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EB73DC2418DA7A3EA501A5 /* DesignGalleryView.swift */; };
+		6C53080D671231A8E07940EC /* RolePreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2FBC7FE7450C9E0094C640F /* RolePreviewView.swift */; };
+		6F1010C1995606157149DA4C /* AppModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C7AF8CD3CF1815D7ACBC5A7 /* AppModels.swift */; };
+		755FA73C592AF58D30EF4D51 /* AircncUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0D260FB2736C6760E05440D /* AircncUITests.swift */; };
+		7EDF7273FB90C2DBB77A97F8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 75B8EF4A88ADD81B29A119D6 /* Assets.xcassets */; };
+		827010F8821B65E5313DAE3B /* AircncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95C1389325B37DA6827C73ED /* AircncTests.swift */; };
+		8E1AA361F79496F728D5FB6D /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8BFDA5382D7F1C2FEFC78F0 /* AppModel.swift */; };
+		B2CB8EF47EDC73F65FC4CC94 /* KeychainSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88BE8AA63314EC1458EA71F3 /* KeychainSessionStore.swift */; };
+		B3DED63C5A6C92EA8557422D /* AuthModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 794B8A9FA9802A1C7557631F /* AuthModels.swift */; };
+		B5E178AFF8FCD26E1123509F /* LocalPreferenceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A4F0F82743101EA309D8EDE /* LocalPreferenceStore.swift */; };
+		FB878C34AFA840073AB4FF35 /* Copy.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC06CEE31BB190EC3350FEA9 /* Copy.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1AF64C4CA60DCCBC86182761 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 119A11C7D54FCF706DE47F14 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AD1F13BCE7DFE75C57702AB4;
+			remoteInfo = Aircnc;
+		};
+		2E31F492DECE2A6D500DDA1A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 119A11C7D54FCF706DE47F14 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AD1F13BCE7DFE75C57702AB4;
+			remoteInfo = Aircnc;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1C7AF8CD3CF1815D7ACBC5A7 /* AppModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModels.swift; sourceTree = "<group>"; };
+		391480BF2B3292798DDBABE3 /* HPComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HPComponents.swift; sourceTree = "<group>"; };
+		3A4F0F82743101EA309D8EDE /* LocalPreferenceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalPreferenceStore.swift; sourceTree = "<group>"; };
+		6B1E326899F9C48CBBFF5697 /* AircncUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AircncUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6D859685815137922DB6EE27 /* Aircnc.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Aircnc.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		73903457B1DA60647D057BF1 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		75B8EF4A88ADD81B29A119D6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		794B8A9FA9802A1C7557631F /* AuthModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthModels.swift; sourceTree = "<group>"; };
+		88BE8AA63314EC1458EA71F3 /* KeychainSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainSessionStore.swift; sourceTree = "<group>"; };
+		89EB73DC2418DA7A3EA501A5 /* DesignGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignGalleryView.swift; sourceTree = "<group>"; };
+		95C1389325B37DA6827C73ED /* AircncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AircncTests.swift; sourceTree = "<group>"; };
+		B9F22F6EEDB95AD855FA616A /* HPTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HPTheme.swift; sourceTree = "<group>"; };
+		BC06CEE31BB190EC3350FEA9 /* Copy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Copy.swift; sourceTree = "<group>"; };
+		C8BFDA5382D7F1C2FEFC78F0 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		E0D260FB2736C6760E05440D /* AircncUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AircncUITests.swift; sourceTree = "<group>"; };
+		E2FBC7FE7450C9E0094C640F /* RolePreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RolePreviewView.swift; sourceTree = "<group>"; };
+		E8B3327D3F12BD54E3AC8740 /* AircncTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AircncTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F76AA74E2434943C7F3D6DA0 /* AircncApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AircncApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		19B48F8A6D21162A5817DE60 = {
+			isa = PBXGroup;
+			children = (
+				2BBA916FA480F6AFFA2555DB /* apps */,
+				823412A1158DB7A323C62277 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2BBA916FA480F6AFFA2555DB /* apps */ = {
+			isa = PBXGroup;
+			children = (
+				EF052F0F8DE26F7F1C835751 /* iOS */,
+			);
+			path = apps;
+			sourceTree = "<group>";
+		};
+		31C8822EC8FF6EBF995E39A3 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				1C7AF8CD3CF1815D7ACBC5A7 /* AppModels.swift */,
+				794B8A9FA9802A1C7557631F /* AuthModels.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		392490CA69FF06B623B42457 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				391480BF2B3292798DDBABE3 /* HPComponents.swift */,
+				B9F22F6EEDB95AD855FA616A /* HPTheme.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		3D644AC27228E79BD83CA325 /* AircncUITests */ = {
+			isa = PBXGroup;
+			children = (
+				E0D260FB2736C6760E05440D /* AircncUITests.swift */,
+			);
+			path = AircncUITests;
+			sourceTree = "<group>";
+		};
+		732E03BC7083665E892F9FAE /* Home */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		747EF23A91FDDF9F73579F65 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		823412A1158DB7A323C62277 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6D859685815137922DB6EE27 /* Aircnc.app */,
+				E8B3327D3F12BD54E3AC8740 /* AircncTests.xctest */,
+				6B1E326899F9C48CBBFF5697 /* AircncUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		885E0C76050D219B0EC24844 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				75B8EF4A88ADD81B29A119D6 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		8AF8D41ADB4229B2F134B19B /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F76AA74E2434943C7F3D6DA0 /* AircncApp.swift */,
+				C8BFDA5382D7F1C2FEFC78F0 /* AppModel.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		996A5A1B368C4C80B45F4046 /* Preview */ = {
+			isa = PBXGroup;
+			children = (
+				E2FBC7FE7450C9E0094C640F /* RolePreviewView.swift */,
+			);
+			path = Preview;
+			sourceTree = "<group>";
+		};
+		A7BF6D6F105E4F470D244A06 /* Generated */ = {
+			isa = PBXGroup;
+			children = (
+				BC06CEE31BB190EC3350FEA9 /* Copy.swift */,
+			);
+			path = Generated;
+			sourceTree = "<group>";
+		};
+		B7E3280EBE122EBF46E312EA /* Aircnc */ = {
+			isa = PBXGroup;
+			children = (
+				8AF8D41ADB4229B2F134B19B /* App */,
+				D25D56E5911CAF6BD4B2A105 /* Data */,
+				392490CA69FF06B623B42457 /* DesignSystem */,
+				31C8822EC8FF6EBF995E39A3 /* Domain */,
+				C1D82F8087F435A9115994E7 /* Features */,
+				A7BF6D6F105E4F470D244A06 /* Generated */,
+				885E0C76050D219B0EC24844 /* Resources */,
+			);
+			path = Aircnc;
+			sourceTree = "<group>";
+		};
+		C1D82F8087F435A9115994E7 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				747EF23A91FDDF9F73579F65 /* Auth */,
+				C2C5B2C7177210640F7FF23C /* Gallery */,
+				732E03BC7083665E892F9FAE /* Home */,
+				996A5A1B368C4C80B45F4046 /* Preview */,
+				FB02BAE43419F5A5AE824701 /* Welcome */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		C2C5B2C7177210640F7FF23C /* Gallery */ = {
+			isa = PBXGroup;
+			children = (
+				89EB73DC2418DA7A3EA501A5 /* DesignGalleryView.swift */,
+			);
+			path = Gallery;
+			sourceTree = "<group>";
+		};
+		D25D56E5911CAF6BD4B2A105 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				88BE8AA63314EC1458EA71F3 /* KeychainSessionStore.swift */,
+				3A4F0F82743101EA309D8EDE /* LocalPreferenceStore.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		EF052F0F8DE26F7F1C835751 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				B7E3280EBE122EBF46E312EA /* Aircnc */,
+				F76F4774E752A1B87FB0A13B /* AircncTests */,
+				3D644AC27228E79BD83CA325 /* AircncUITests */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		F76F4774E752A1B87FB0A13B /* AircncTests */ = {
+			isa = PBXGroup;
+			children = (
+				95C1389325B37DA6827C73ED /* AircncTests.swift */,
+			);
+			path = AircncTests;
+			sourceTree = "<group>";
+		};
+		FB02BAE43419F5A5AE824701 /* Welcome */ = {
+			isa = PBXGroup;
+			children = (
+				73903457B1DA60647D057BF1 /* WelcomeView.swift */,
+			);
+			path = Welcome;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		13801F3E39B79121C5C28CCE /* AircncUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BE3FF090E41DA9A3C7F86386 /* Build configuration list for PBXNativeTarget "AircncUITests" */;
+			buildPhases = (
+				8C5ECBF8134F8328DAB5082C /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AFC324998002244E68AD7363 /* PBXTargetDependency */,
+			);
+			name = AircncUITests;
+			packageProductDependencies = (
+			);
+			productName = AircncUITests;
+			productReference = 6B1E326899F9C48CBBFF5697 /* AircncUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		933385A54D4EB77F82A7058F /* AircncTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10502ADED7DD9FC4FA3726DF /* Build configuration list for PBXNativeTarget "AircncTests" */;
+			buildPhases = (
+				A13FB52B36DC6C7DF9C48244 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5007E4CE73D4300166085059 /* PBXTargetDependency */,
+			);
+			name = AircncTests;
+			packageProductDependencies = (
+			);
+			productName = AircncTests;
+			productReference = E8B3327D3F12BD54E3AC8740 /* AircncTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		AD1F13BCE7DFE75C57702AB4 /* Aircnc */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CE3A6877C40FB2629B202024 /* Build configuration list for PBXNativeTarget "Aircnc" */;
+			buildPhases = (
+				54F5B295A355CC4D82ECFE6E /* Sources */,
+				855ED9AE779637DC6D73E121 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Aircnc;
+			packageProductDependencies = (
+			);
+			productName = Aircnc;
+			productReference = 6D859685815137922DB6EE27 /* Aircnc.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		119A11C7D54FCF706DE47F14 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					13801F3E39B79121C5C28CCE = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = AD1F13BCE7DFE75C57702AB4;
+					};
+					933385A54D4EB77F82A7058F = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					AD1F13BCE7DFE75C57702AB4 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 9A620D5F14F28BD807259ED6 /* Build configuration list for PBXProject "Aircnc" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 19B48F8A6D21162A5817DE60;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 823412A1158DB7A323C62277 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AD1F13BCE7DFE75C57702AB4 /* Aircnc */,
+				933385A54D4EB77F82A7058F /* AircncTests */,
+				13801F3E39B79121C5C28CCE /* AircncUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		855ED9AE779637DC6D73E121 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7EDF7273FB90C2DBB77A97F8 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		54F5B295A355CC4D82ECFE6E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1755D4C018AEA5104CAF4342 /* AircncApp.swift in Sources */,
+				8E1AA361F79496F728D5FB6D /* AppModel.swift in Sources */,
+				6F1010C1995606157149DA4C /* AppModels.swift in Sources */,
+				B3DED63C5A6C92EA8557422D /* AuthModels.swift in Sources */,
+				FB878C34AFA840073AB4FF35 /* Copy.swift in Sources */,
+				3ECA70A1684AAFF280464338 /* DesignGalleryView.swift in Sources */,
+				07A8B806545AF6F2B15672AA /* HPComponents.swift in Sources */,
+				1E6CD9D1F1B9864605704E38 /* HPTheme.swift in Sources */,
+				B2CB8EF47EDC73F65FC4CC94 /* KeychainSessionStore.swift in Sources */,
+				B5E178AFF8FCD26E1123509F /* LocalPreferenceStore.swift in Sources */,
+				6C53080D671231A8E07940EC /* RolePreviewView.swift in Sources */,
+				263DD2B117B6088B68013448 /* WelcomeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8C5ECBF8134F8328DAB5082C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				755FA73C592AF58D30EF4D51 /* AircncUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A13FB52B36DC6C7DF9C48244 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				827010F8821B65E5313DAE3B /* AircncTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5007E4CE73D4300166085059 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AD1F13BCE7DFE75C57702AB4 /* Aircnc */;
+			targetProxy = 1AF64C4CA60DCCBC86182761 /* PBXContainerItemProxy */;
+		};
+		AFC324998002244E68AD7363 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AD1F13BCE7DFE75C57702AB4 /* Aircnc */;
+			targetProxy = 2E31F492DECE2A6D500DDA1A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		46EE57FD8429D2F446FB2ACB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Aircnc;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		710FD1B668E25D0A4AEB722B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jnostudio.aircnc.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Aircnc;
+			};
+			name = Release;
+		};
+		9301E0A191CCCA77AEE5E922 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jnostudio.aircnc.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Aircnc.app/Aircnc";
+			};
+			name = Debug;
+		};
+		9C87AD42B0255B3166461FC7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Aircnc uses the camera to take repair and property photos.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Aircnc uses photos so you can share property details and repair images.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jnostudio.aircnc;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BC07B84A291B07F2A9E9B060 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Aircnc;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		C01372C9A40AAE61FB150F70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jnostudio.aircnc.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Aircnc;
+			};
+			name = Debug;
+		};
+		D29FCFF8293167778C7B38B7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jnostudio.aircnc.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Aircnc.app/Aircnc";
+			};
+			name = Release;
+		};
+		F4DD9FB99B06A63B7E3B6F43 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Aircnc uses the camera to take repair and property photos.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Aircnc uses photos so you can share property details and repair images.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jnostudio.aircnc;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		10502ADED7DD9FC4FA3726DF /* Build configuration list for PBXNativeTarget "AircncTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9301E0A191CCCA77AEE5E922 /* Debug */,
+				D29FCFF8293167778C7B38B7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9A620D5F14F28BD807259ED6 /* Build configuration list for PBXProject "Aircnc" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				46EE57FD8429D2F446FB2ACB /* Debug */,
+				BC07B84A291B07F2A9E9B060 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BE3FF090E41DA9A3C7F86386 /* Build configuration list for PBXNativeTarget "AircncUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C01372C9A40AAE61FB150F70 /* Debug */,
+				710FD1B668E25D0A4AEB722B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CE3A6877C40FB2629B202024 /* Build configuration list for PBXNativeTarget "Aircnc" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9C87AD42B0255B3166461FC7 /* Debug */,
+				F4DD9FB99B06A63B7E3B6F43 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 119A11C7D54FCF706DE47F14 /* Project object */;
+}
