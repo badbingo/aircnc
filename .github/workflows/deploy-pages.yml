@@ -29,15 +29,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck:web
       - run: pnpm test:web
-      - name: Require public Supabase build variables
-        run: |
-          test -n "$VITE_SUPABASE_URL" || { echo "Set repository variable VITE_SUPABASE_URL"; exit 1; }
-          test -n "$VITE_SUPABASE_ANON_KEY" || { echo "Set repository variable VITE_SUPABASE_ANON_KEY"; exit 1; }
-        env:
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       - run: pnpm build:web
         env:
+          # Public browser keys only. If absent, the welcome and design preview
+          # still work and the sign-in screen explains that auth is not configured.
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       - name: Keep the custom domain on GitHub Pages
