@@ -1,15 +1,14 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.86.0';
 import { errorResponse, jsonResponse, logRequest, requestIdFrom, securityHeaders } from '../_shared/request-context.ts';
 import { consumeServerRateLimit, RATE_LIMITS, serviceRoleClient } from '../_shared/rate-limit.ts';
+import { translateTextWithFallback, type TargetLanguage } from './provider.ts';
 
 const PROMPT_VERSION = 'glm-property-v1';
 const MAX_SOURCE_LENGTH = 6000;
 const MAX_RESPONSE_BYTES = 8192;
-const GLM_TIMEOUT_MS = 10_000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 type TranslationKind = 'message' | 'maintenance_event' | 'maintenance_request';
-type TargetLanguage = 'en' | 'zh-Hans';
 type TranslationField = 'body' | 'description';
 type TranslationRequest = {
   kind: TranslationKind; resourceId: string; targetLanguage: TargetLanguage; field: TranslationField;
@@ -43,60 +42,6 @@ function userClient(accessToken: string): SupabaseClient {
     auth: { persistSession: false, autoRefreshToken: false },
     global: { headers: { Authorization: `Bearer ${accessToken}` } },
   });
-}
-
-export function translationPrompt(source: string, target: TargetLanguage): string {
-  const language = target === 'zh-Hans' ? 'Simplified Chinese (简体中文)' : 'English';
-  return [
-    `Translate the following property-management message into ${language}.`,
-    'Preserve meaning, tone, paragraph breaks, numbers, dates, names, addresses and identifiers.',
-    'Use natural residential landlord/tenant terminology. Do not answer the message, add commentary,',
-    'explain uncertainties, censor content, or turn the text into a template. Return only the translation.',
-    '',
-    '<source_text>',
-    source,
-    '</source_text>',
-  ].join('\n');
-}
-
-function extractTranslation(payload: unknown): string | null {
-  if (!payload || typeof payload !== 'object') return null;
-  const choices = (payload as { choices?: unknown }).choices;
-  if (!Array.isArray(choices) || choices.length === 0) return null;
-  const message = choices[0] && typeof choices[0] === 'object'
-    ? (choices[0] as { message?: unknown }).message
-    : null;
-  const content = message && typeof message === 'object'
-    ? (message as { content?: unknown }).content
-    : null;
-  if (typeof content !== 'string') return null;
-  const translated = content.trim();
-  if (!translated || translated.length > 12_000) return null;
-  return translated;
-}
-
-async function translateWithGlm(source: string, target: TargetLanguage): Promise<{ text: string; model: string }> {
-  const apiKey = Deno.env.get('GLM_API_KEY');
-  const model = Deno.env.get('GLM_MODEL') || 'glm-5.3-flash';
-  const baseUrl = (Deno.env.get('GLM_BASE_URL') || 'https://open.bigmodel.cn/api/paas/v4').replace(/\/$/, '');
-  if (!apiKey) throw new Error('translation provider is not configured');
-
-  const response = await fetch(`${baseUrl}/chat/completions`, {
-    method: 'POST',
-    signal: AbortSignal.timeout(GLM_TIMEOUT_MS),
-    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model,
-      messages: [{ role: 'user', content: translationPrompt(source, target) }],
-      temperature: 0.1,
-      stream: false,
-      max_tokens: 8000,
-    }),
-  });
-  if (!response.ok) throw new Error('translation provider rejected request');
-  const translated = extractTranslation(await response.json());
-  if (!translated) throw new Error('translation provider returned an invalid response');
-  return { text: translated, model: model.slice(0, 80) };
 }
 
 Deno.serve(async (request: Request) => {
@@ -183,7 +128,10 @@ Deno.serve(async (request: Request) => {
                         translated_text: cached.translated_text,
                         target_language: parsed.targetLanguage,
                         cached: true,
-                      }, { 'X-RateLimit-Remaining': String(limit.remaining) });
+                      }, {
+                        'X-RateLimit-Remaining': String(limit.remaining),
+                        'X-Translation-Provider': 'cache',
+                      });
                       try {
                         await service.from('translation_cache')
                           .update({ last_used_at: new Date().toISOString() })
@@ -193,12 +141,15 @@ Deno.serve(async (request: Request) => {
                       } catch { /* cache metadata is best effort */ }
                     } else {
                       try {
-                        const translation = await translateWithGlm(source, parsed.targetLanguage);
+                        const translation = await translateTextWithFallback(source, parsed.targetLanguage);
                         response = jsonResponse(requestId, 200, {
                           translated_text: translation.text,
                           target_language: parsed.targetLanguage,
                           cached: false,
-                        }, { 'X-RateLimit-Remaining': String(limit.remaining) });
+                        }, {
+                          'X-RateLimit-Remaining': String(limit.remaining),
+                          'X-Translation-Provider': translation.provider,
+                        });
                         // A cache write failure must not turn a successful provider
                         // response into a user-visible translation failure.
                         try {
