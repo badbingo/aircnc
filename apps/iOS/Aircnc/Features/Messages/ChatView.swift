@@ -320,14 +320,20 @@ struct ChatView: View {
                 } label: {
                     Group {
                         if state.isSending {
-                            ProgressView().tint(.white)
+                            ProgressView().controlSize(.small).tint(.white)
                         } else {
-                            Image(systemName: "arrow.up.circle.fill")
+                            Image(systemName: "arrow.up")
+                                .font(.system(size: 16, weight: .bold))
                         }
                     }
                     .frame(width: 38, height: 38)
+                    .background(model.canSubmit ? Color.hpGreen : Color.hpLine)
+                    .foregroundStyle(.white)
+                    .clipShape(Circle())
+                    .shadow(color: model.canSubmit ? Color.hpGreen.opacity(0.18) : .clear, radius: 5, y: 2)
+                    .contentShape(Circle())
                 }
-                .buttonStyle(HPPrimaryButtonStyle())
+                .buttonStyle(.plain)
                 .disabled(!model.canSubmit)
                 .accessibilityLabel(Text(app.text(.messagesSend)))
                 .accessibilityIdentifier("messages.send")
@@ -374,9 +380,9 @@ private struct MessageBubble: View {
                         sourceText: message.body,
                         alignment: own ? .trailing : .leading,
                         maxWidth: 300,
-                        labelColor: own ? Color.white.opacity(0.72) : Color.hpMuted,
-                        errorColor: own ? Color.white : Color.hpRed,
-                        actionColor: own ? Color.white : Color.hpGreen,
+                        labelColor: Color.hpMuted,
+                        errorColor: Color.hpRed,
+                        actionColor: Color.hpGreen,
                         accessibilityPrefix: "messages.translate"
                     ) { displayText in
                         Text(displayText)

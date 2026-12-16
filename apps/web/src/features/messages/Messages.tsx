@@ -480,7 +480,16 @@ export function Messages({ session, tenancyId, propertyId, unitId, overview = fa
             <div className="composer-row">
               <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={chooseImage} aria-label={t('messages.addImage')} disabled={readonly || sending} />
               <textarea value={draft} onChange={event => setDraft(event.target.value)} placeholder={t('messages.placeholder')} aria-label={t('messages.placeholder')} rows={2} maxLength={4000} disabled={readonly} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void submit(); } }} />
-              <Button type="submit" disabled={readonly || sending || (!draft.trim() && !file)}>{t('messages.send')}</Button>
+              <button
+                type="submit"
+                className="composer-send"
+                disabled={readonly || sending || (!draft.trim() && !file)}
+                aria-label={sending ? t('messages.sending') : t('messages.send')}
+                title={sending ? t('messages.sending') : t('messages.send')}
+                data-testid="message-send"
+              >
+                {sending ? <span className="composer-send__spinner" aria-hidden="true" /> : <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5" /></svg>}
+              </button>
             </div>
           </form>
         </>}
