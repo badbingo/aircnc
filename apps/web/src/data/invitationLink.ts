@@ -3,6 +3,11 @@ export const INVITE_CALLBACK_PARAM = 'invite_callback';
 export const INVITE_TOKEN_PARAM = 'invite_token';
 
 function tokenFromInviteHash(hash: string): string {
+  if (hash.startsWith('#token=') || hash.startsWith('#invite_token=')) {
+    return new URLSearchParams(hash.slice(1)).get('token')
+      ?? new URLSearchParams(hash.slice(1)).get('invite_token')
+      ?? '';
+  }
   if (!hash.startsWith('#/invite')) return '';
   const queryIndex = hash.indexOf('?');
   if (queryIndex >= 0) {
@@ -92,8 +97,10 @@ export function showInvitationRoute(token: string): void {
 }
 
 export function invitationCallbackURL(token: string): string {
-  const base = `${window.location.origin}${window.location.pathname}`;
-  return `${base}?${INVITE_CALLBACK_PARAM}=1&${INVITE_TOKEN_PARAM}=${encodeURIComponent(token)}`;
+  const base = new URL('/invite', window.location.origin);
+  base.searchParams.set(INVITE_CALLBACK_PARAM, '1');
+  base.searchParams.set(INVITE_TOKEN_PARAM, token);
+  return base.toString();
 }
 
 export function clearInvitationRoute(): void {

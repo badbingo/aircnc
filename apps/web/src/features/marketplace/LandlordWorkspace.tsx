@@ -274,8 +274,7 @@ function LandlordApplicationDetail({ application, listing, session, onChanged, o
     setInviteUrl('');
     try {
       const invitation = await createInvitationForApplication({ applicationId: application.id, email: inviteEmail, role: inviteRole });
-      const url = `${window.location.origin}${window.location.pathname}#/invite?token=${encodeURIComponent(invitation.token)}`;
-      setInviteUrl(url);
+      setInviteUrl(invitationURL(invitation.token));
       setNotice(t('market.inviteCreated'));
     } catch (cause) { setError(cause); }
     finally { inviteInFlight.current = false; setInviteBusy(false); }

@@ -292,6 +292,7 @@ export function InvitationManager({ propertyId, unitId, tenancyId, unitName, pro
       <Button type="button" variant={!offerMode ? 'primary' : 'secondary'} aria-pressed={!offerMode} disabled={busy} onClick={() => { setOfferMode(false); setOfferError(null); }}>{it('rental.modeStandard')}</Button>
       <Button type="button" variant={offerMode ? 'primary' : 'secondary'} aria-pressed={offerMode} disabled={busy} onClick={() => { setOfferMode(true); setError(false); }}>{it('rental.modeOffer')}</Button>
     </div>
+    <p className="invitation-lease-help">{it(offerMode ? 'rental.modeOfferHint' : 'rental.modeStandardHint')}</p>
 
     <form className="invitation-form" onSubmit={offerMode ? createOffer : create}>
       <Field label={t('invitation.email')} type="email" value={email} onChange={event => setEmail(event.target.value)} placeholder={t('invitation.emailPlaceholder')} autoComplete="off" />
@@ -324,12 +325,11 @@ export function InvitationManager({ propertyId, unitId, tenancyId, unitName, pro
           <Field label={it('rental.ruleChangeSummary')} value={ruleChangeSummary} maxLength={1000} onChange={event => setRuleChangeSummary(event.target.value)} />
         </div>
       </>}
-      {!offerMode && <p className="invitation-lease-help">{t('invitation.leaseHelp')}</p>}
       {role === 'co_tenant' && activeTenancies.length > 0 && <label>{t('invitation.membersTitle')}<select value={sharedTenancyId} onChange={event => setSharedTenancyId(event.target.value)}>
         {activeTenancies.map(tenancy => <option key={tenancy.id} value={tenancy.id}>{`${t('invitation.displayLeaseWithUnit', { unit: unitName || propertyName || t('invitation.displayTenantFallback') })} · ${tenancy.id.slice(0, 8)}`}</option>)}
       </select></label>}
       {offerError && <div className="form-error" role="alert">{it(offerError)}</div>}
-      <Button type="submit" disabled={busy || loading}>{busy ? (offerMode ? it('rental.creatingOffer') : t('invitation.creating')) : (offerMode ? it('rental.createOffer') : t('invitation.create'))}</Button>
+      <Button type="submit" disabled={busy || loading}>{busy ? (offerMode ? it('rental.creatingOffer') : t('invitation.creating')) : (offerMode ? it('rental.createOffer') : t('invitation.sendEmail'))}</Button>
     </form>
 
     {newLink && <div className="invitation-new-link">
@@ -341,10 +341,10 @@ export function InvitationManager({ propertyId, unitId, tenancyId, unitName, pro
       {!sendingEmail && emailRequest && <p className="invitation-manual-help">{t('invitation.emailDeliveryHelp')}</p>}
       <input aria-label={t('invitation.copyLink')} readOnly value={newLink} onFocus={event => event.target.select()} />
       <div className="invitation-new-link__actions">
-        <Button variant="secondary" onClick={copyLink}>{t('invitation.copyToSend')}</Button>
-        <Button variant="ghost" onClick={() => void requestInvitationEmail(newEmail, newToken!)} disabled={sendingEmail || busy}>
+        <Button variant="primary" onClick={() => void requestInvitationEmail(newEmail, newToken!)} disabled={sendingEmail || busy}>
           {sendingEmail ? t('invitation.sendingEmail') : t(emailRequest ? 'invitation.resendEmail' : 'invitation.sendEmail')}
         </Button>
+        <Button variant="secondary" onClick={copyLink}>{t('invitation.copyToSend')}</Button>
       </div>
       <p className="invitation-manual-help">{t('invitation.manualLinkHelp')}</p>
     </div>}
@@ -371,7 +371,7 @@ export function InvitationManager({ propertyId, unitId, tenancyId, unitName, pro
     </section>
 
     <section className="invitation-section">
-      <h3>{t('invitation.title')}</h3>
+      <h3>{t('invitation.historyTitle')}</h3>
       {loading ? <p>{t('common.loading')}</p> : invitations.length === 0 ? <p className="invitation-empty">{t('invitation.empty')}</p> : <div className="invitation-list">
         {invitations.map(invite => <div className="invitation-row" key={invite.id} data-invitation-id={invite.id}>
           <div><strong>{invite.email}</strong><small>{t(invite.role === 'co_tenant' ? 'invitation.roleCoTenant' : 'invitation.roleTenant')} · {statusLabel(invite.status, invite.expires_at)}</small></div>

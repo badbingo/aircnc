@@ -157,8 +157,9 @@ enum EmailLinkCallbackParser {
             // The hosted Supabase template may redirect to the site root with
             // tokens in the fragment, or to an explicit callback route.
             if url.path == callbackPath { return true }
+            let invitationEntry = url.path == "/invite" || url.path == "/invite.html"
             let root = url.path.isEmpty || url.path == "/"
-            return root && hasAuthenticationPayload(url)
+            return (root || invitationEntry) && hasAuthenticationPayload(url)
         }
         return false
     }

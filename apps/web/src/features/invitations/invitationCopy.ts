@@ -1,8 +1,10 @@
 import { useI18n, type Language } from '../../lib/i18n';
 
 const en = {
-  'rental.modeStandard': 'Standard invitation',
+  'rental.modeStandard': 'Resident access',
   'rental.modeOffer': 'Formal rental offer',
+  'rental.modeStandardHint': 'Grants tenant access to this unit after email verification. No rent, lease dates, deposit or house-rule acceptance snapshot are included.',
+  'rental.modeOfferHint': 'Use for a real tenancy: include rent, deposit, lease dates and house rules. The tenant must review and accept this exact snapshot before access is granted.',
   'rental.offerHint': 'Include the commercial terms and current house rules so the tenant can review and explicitly confirm them before accepting.',
   'rental.monthlyRent': 'Monthly rent',
   'rental.currency': 'Currency',
@@ -17,7 +19,7 @@ const en = {
   'rental.ruleHint': 'Leave the rule fields empty to use the current house rules. Enter both title and body to publish a new version.',
   'rental.createOffer': 'Send rental offer',
   'rental.creatingOffer': 'Sending offer…',
-  'rental.offerCreated': 'Rental offer created. Share the link or request the sign-in email below.',
+  'rental.offerCreated': 'Rental offer created. We are sending the invitation email; the private link is also available below.',
   'rental.termsInvalid': 'Check the rent, deposit and lease dates. The end date cannot be before the start date.',
   'rental.rulesRequired': 'No current house rules were found. Provide both a title and the full rule body for this offer.',
   'rental.rulePairRequired': 'Enter both the rule title and full body, or leave both empty to use the current rules.',
@@ -54,8 +56,10 @@ const en = {
 } as const;
 
 const zhHans: Record<keyof typeof en, string> = {
-  'rental.modeStandard': '普通邀请',
+  'rental.modeStandard': '居住访问',
   'rental.modeOffer': '正式出租要约',
+  'rental.modeStandardHint': '仅用于开通该单元的房客访问。不包含租金、租期、押金或房屋规则确认快照，适合已线下约定或只需共享房屋事务的情况。',
+  'rental.modeOfferHint': '用于正式招租：包含租金、押金、租期和房屋规则。房客必须查看并明确接受这份固定版本后，才会建立租赁与访问关系。',
   'rental.offerHint': '填写租赁要点和现行房屋规则，租户在接受前可查看完整内容并明确确认。',
   'rental.monthlyRent': '月租金',
   'rental.currency': '币种',
@@ -70,7 +74,7 @@ const zhHans: Record<keyof typeof en, string> = {
   'rental.ruleHint': '规则标题和正文都留空时使用当前版本；如需更新，请同时填写标题和完整正文。',
   'rental.createOffer': '发送出租要约',
   'rental.creatingOffer': '正在发送要约…',
-  'rental.offerCreated': '出租要约已创建，可在下方复制链接或请求登录邮件。',
+  'rental.offerCreated': '出租要约已创建。系统正在发送邀请邮件，下方也保留了私密链接作为备用。',
   'rental.termsInvalid': '请检查租金、押金和租期日期，结束日期不能早于开始日期。',
   'rental.rulesRequired': '当前没有可用房屋规则，请同时填写规则标题和完整正文。',
   'rental.rulePairRequired': '请同时填写规则标题和完整正文，或将两者都留空以使用当前规则。',

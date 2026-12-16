@@ -119,7 +119,7 @@ final class InvitationModelsTests: XCTestCase {
         XCTAssertEqual(InvitationToken.normalized("https://aircnc.cc/?invite_callback=1&invite_token=\(raw)"), raw)
         XCTAssertEqual(InvitationToken.normalized("https://aircnc.cc/#access_token=session&invite_token=\(raw)"), raw)
         let link = InvitationToken.webLink(token: raw)
-        XCTAssertEqual(link.absoluteString, "https://aircnc.cc/#/invite?token=\(raw)")
+        XCTAssertEqual(link.absoluteString, "https://aircnc.cc/invite#token=\(raw)")
         XCTAssertTrue(InvitationToken.isValid(raw))
         XCTAssertFalse(InvitationToken.isValid("not found"))
         XCTAssertFalse(InvitationToken.isValid(String(repeating: "a", count: 513)))
@@ -152,7 +152,7 @@ final class InvitationModelsTests: XCTestCase {
         let redirect = try XCTUnwrap(auth.redirectURLs.first ?? nil)
         XCTAssertTrue(redirect.absoluteString.contains("invite_callback=1"))
         XCTAssertTrue(redirect.absoluteString.contains("invite_token=\(raw)"))
-        XCTAssertTrue(createdLink.absoluteString.contains("#/invite?token=\(raw)"))
+        XCTAssertTrue(createdLink.absoluteString.contains("/invite#token=\(raw)"))
     }
 
     @MainActor

@@ -44,12 +44,12 @@ describe('landlord invitation manager', () => {
     renderManager();
     const email = await screen.findByLabelText('Invited email');
     await user.type(email, 'tenant@example.com');
-    await user.click(screen.getByRole('button', { name: 'Invite tenant' }));
+    await user.click(screen.getByRole('button', { name: 'Send invitation email' }));
     await waitFor(() => expect(createInvitation).toHaveBeenCalledWith({
       propertyId: 'property-a', unitId: 'unit-a', email: 'tenant@example.com', role: 'tenant', expiresInSeconds: 604800, tenancyId: null,
     }));
     const link = await screen.findByLabelText('Copy invite link') as HTMLInputElement;
-    expect(link.value).toContain('#/invite?token=raw-secret-token');
+    expect(link.value).toContain('/invite#token=raw-secret-token');
     expect(link.value).toMatch(/^http:\/\/localhost:3000\//);
     await waitFor(() => expect(requestInvitationEmailCode).toHaveBeenCalledWith(
       'tenant@example.com',
@@ -68,7 +68,7 @@ describe('landlord invitation manager', () => {
     vi.mocked(requestInvitationEmailCode).mockRejectedValueOnce({ message: 'smtp unavailable' });
     renderManager();
     await user.type(await screen.findByLabelText('Invited email'), 'tenant@example.com');
-    await user.click(screen.getByRole('button', { name: 'Invite tenant' }));
+    await user.click(screen.getByRole('button', { name: 'Send invitation email' }));
 
     expect(await screen.findByText(/could not request the email/)).toBeInTheDocument();
     expect((screen.getByLabelText('Copy invite link') as HTMLInputElement).value).toContain('raw-secret-token');
@@ -92,7 +92,7 @@ describe('landlord invitation manager', () => {
       .mockResolvedValueOnce();
     renderManager();
     await user.type(await screen.findByLabelText('Invited email'), 'tenant@example.com');
-    await user.click(screen.getByRole('button', { name: 'Invite tenant' }));
+    await user.click(screen.getByRole('button', { name: 'Send invitation email' }));
     const sending = await screen.findByRole('button', { name: 'Sending email request…' });
     expect(sending).toBeDisabled();
     await user.click(sending);
@@ -116,7 +116,7 @@ describe('landlord invitation manager', () => {
     vi.mocked(requestInvitationEmailCode).mockRejectedValueOnce({ status: 429 });
     renderManager();
     await user.type(await screen.findByLabelText('Invited email'), 'tenant@example.com');
-    await user.click(screen.getByRole('button', { name: 'Invite tenant' }));
+    await user.click(screen.getByRole('button', { name: 'Send invitation email' }));
     expect(await screen.findByText(/temporarily rate-limited/)).toBeInTheDocument();
     expect(screen.getByLabelText('Copy invite link')).toBeInTheDocument();
   });
@@ -210,7 +210,11 @@ describe('landlord invitation manager', () => {
     renderManager();
     await user.type(await screen.findByLabelText('Invited email'), 'tenant@example.com');
     expect(screen.queryByLabelText('Monthly rent')).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Invite tenant' }));
+    expect(screen.getByText(/No rent, lease dates, deposit or house-rule acceptance snapshot/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Formal rental offer' }));
+    expect(screen.getByText(/tenant must review and accept this exact snapshot/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Resident access' }));
+    await user.click(screen.getByRole('button', { name: 'Send invitation email' }));
     await waitFor(() => expect(createInvitation).toHaveBeenCalledOnce());
     expect(createRentalOffer).not.toHaveBeenCalled();
   });
@@ -220,7 +224,7 @@ describe('landlord invitation manager', () => {
     renderManager();
     const email = await screen.findByLabelText('Invited email');
     await user.type(email, 'not-an-email');
-    await user.click(screen.getByRole('button', { name: 'Invite tenant' }));
+    await user.click(screen.getByRole('button', { name: 'Send invitation email' }));
     expect(createInvitation).not.toHaveBeenCalled();
   });
 });

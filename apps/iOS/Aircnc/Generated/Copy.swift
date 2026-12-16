@@ -280,6 +280,7 @@ enum CopyKey: String, CaseIterable {
     case invitationGoHome = "invitation.goHome"
     case invitationHaveLinkBody = "invitation.haveLinkBody"
     case invitationHaveLinkTitle = "invitation.haveLinkTitle"
+    case invitationHistoryTitle = "invitation.historyTitle"
     case invitationInvitedEmail = "invitation.invitedEmail"
     case invitationInvitedTo = "invitation.invitedTo"
     case invitationLandingBody = "invitation.landingBody"
@@ -324,6 +325,7 @@ enum CopyKey: String, CaseIterable {
     case invitationSwitchAccount = "invitation.switchAccount"
     case invitationTenancyEnded = "invitation.tenancyEnded"
     case invitationTitle = "invitation.title"
+    case invitationUnitEntrySubtitle = "invitation.unitEntrySubtitle"
     case invitationUsedBody = "invitation.usedBody"
     case invitationUsedError = "invitation.usedError"
     case invitationUsedTitle = "invitation.usedTitle"
@@ -1554,12 +1556,13 @@ enum CopyTable {
         "invitation.goHome": "Go to my rental home",
         "invitation.haveLinkBody": "Paste the full invitation link or code to review it before signing in.",
         "invitation.haveLinkTitle": "Already have an invitation?",
+        "invitation.historyTitle": "Invitation history",
         "invitation.invitedEmail": "Invited account",
         "invitation.invitedTo": "Invited to",
         "invitation.landingBody": "Sign in or create an account with the invited email to accept. The invitation is single-use and tied to your verified email.",
         "invitation.landingEyebrow": "Private rental invitation",
         "invitation.landingTitle": "You're invited to this home",
-        "invitation.leaseHelp": "In this version, a lease means the rental access relationship in Aircnc. No contract, rent or payment is created.",
+        "invitation.leaseHelp": "Resident access enables home collaboration only; it does not create a lease, rent, payment record or house-rules acceptance snapshot. Use Formal rental offer for a real tenancy.",
         "invitation.loadError": "Couldn't load invitations or tenants. Try again.",
         "invitation.manualLinkHelp": "The link contains a one-time invitation. Only send it to the invited email address.",
         "invitation.memberRemoved": "Tenant access removed.",
@@ -1594,10 +1597,11 @@ enum CopyTable {
         "invitation.statusExpired": "Expired",
         "invitation.statusPending": "Pending",
         "invitation.statusRevoked": "Revoked",
-        "invitation.subtitle": "Create one-time invitations for this unit. Access stays off until a tenant accepts.",
+        "invitation.subtitle": "Invite a tenant, copy the one-time link, and manage pending invitations, current tenants and access.",
         "invitation.switchAccount": "Use another account",
         "invitation.tenancyEnded": "Lease ended. All members lose access immediately.",
-        "invitation.title": "Tenant access",
+        "invitation.title": "Tenants & invitations",
+        "invitation.unitEntrySubtitle": "Create invite links and manage pending invitations and current tenants",
         "invitation.usedBody": "This one-time invitation was already accepted. Sign in with the account that accepted it.",
         "invitation.usedError": "This invitation has already been used.",
         "invitation.usedTitle": "Invitation already used",
@@ -2827,12 +2831,13 @@ enum CopyTable {
         "invitation.goHome": "进入我的租房主页",
         "invitation.haveLinkBody": "粘贴完整邀请链接或邀请码，可先查看房源，再登录接受。",
         "invitation.haveLinkTitle": "已有邀请？",
+        "invitation.historyTitle": "邀请记录",
         "invitation.invitedEmail": "受邀账号",
         "invitation.invitedTo": "邀请房源",
         "invitation.landingBody": "请使用受邀邮箱登录或注册后接受。邀请仅限使用一次，并与已验证邮箱绑定。",
         "invitation.landingEyebrow": "私密租房邀请",
         "invitation.landingTitle": "你收到了这份住宅的邀请",
-        "invitation.leaseHelp": "当前版本中的“租约”指 Aircnc 内的出租访问关系，不会生成合同、租金或付款记录。",
+        "invitation.leaseHelp": "居住访问只开通房屋协作权限，不生成租赁合同、租金、付款或房屋规则确认记录；正式招租请选择“出租要约”。",
         "invitation.loadError": "无法加载邀请或房客，请重试。",
         "invitation.manualLinkHelp": "链接包含一次性邀请，只应发送给受邀邮箱本人。",
         "invitation.memberRemoved": "已移除该房客的访问权限。",
@@ -2867,10 +2872,11 @@ enum CopyTable {
         "invitation.statusExpired": "已过期",
         "invitation.statusPending": "待接受",
         "invitation.statusRevoked": "已撤销",
-        "invitation.subtitle": "为该单元创建一次性邀请。房客接受前不会获得任何访问权限。",
+        "invitation.subtitle": "在此邀请指定房客、复制一次性邀请链接，并管理待接受邀请、现有房客和访问权限。",
         "invitation.switchAccount": "使用其他账号",
         "invitation.tenancyEnded": "租约已结束，所有成员的访问权限立即收回。",
-        "invitation.title": "房客权限",
+        "invitation.title": "租客与邀请",
+        "invitation.unitEntrySubtitle": "生成邀请链接，管理待接受邀请和现有房客",
         "invitation.usedBody": "此一次性邀请已被接受，请使用接受邀请时的账号登录。",
         "invitation.usedError": "邀请已被使用。",
         "invitation.usedTitle": "邀请已使用",

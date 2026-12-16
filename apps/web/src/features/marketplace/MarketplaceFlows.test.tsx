@@ -355,7 +355,7 @@ describe('applicant and landlord role views', () => {
       applicationId: APPLICATION_ID, email: 'applicant@example.com', role: 'tenant',
     }));
     const invitationLink = await screen.findByLabelText('One-time invitation link') as HTMLInputElement;
-    expect(invitationLink.value).toContain('#/invite?token=fixture-invitation-token');
+    expect(invitationLink.value).toContain('/invite#token=fixture-invitation-token');
     expect(screen.getByText(/no tenancy exists until the invitation is accepted/)).toBeInTheDocument();
   });
 
@@ -428,7 +428,7 @@ describe('applicant and landlord role views', () => {
     await waitFor(() => expect(createInvitationForApplication).toHaveBeenCalledWith({
       applicationId: APPLICATION_ID, email: 'applicant@example.com', role: 'tenant',
     }));
-    expect(await screen.findByDisplayValue(/#\/invite\?token=legacy-token/)).toBeInTheDocument();
+    expect(await screen.findByDisplayValue(/\/invite#token=legacy-token/)).toBeInTheDocument();
   });
 
   it('validates positive rent and ISO lease dates before calling the offer RPC', async () => {
@@ -529,7 +529,7 @@ describe('applicant and landlord role views', () => {
 
     await user.type(screen.getByLabelText('Applicant email for invitation'), 'applicant@example.com');
     await user.click(screen.getByRole('button', { name: 'Create linked invitation' }));
-    await waitFor(() => expect(screen.getByDisplayValue(/#\/invite\?token=fixture-invitation-token/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByDisplayValue(/\/invite#token=fixture-invitation-token/)).toBeInTheDocument());
     expect(screen.getAllByLabelText('One-time invitation link')).toHaveLength(2);
 
     await user.click(screen.getByRole('button', { name: 'Rejected' }));

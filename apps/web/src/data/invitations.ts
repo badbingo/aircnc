@@ -460,6 +460,7 @@ export async function endTenancy(tenancyId: string): Promise<void> {
 }
 
 export function invitationURL(token: string): string {
-  const base = `${window.location.origin}${window.location.pathname}`;
-  return `${base}#/invite?token=${encodeURIComponent(token)}`;
+  const base = new URL('/invite', window.location.origin);
+  base.hash = `token=${encodeURIComponent(token)}`;
+  return base.toString();
 }

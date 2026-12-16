@@ -500,7 +500,10 @@ enum InvitationToken {
 
     static func webLink(token: String) -> URL {
         var components = URLComponents(url: webBaseURL, resolvingAgainstBaseURL: false)!
-        components.fragment = "/invite?token=\(normalized(token))"
+        components.path = "/invite"
+        // Keep the one-time token out of request paths and query logs. The web
+        // entry translates this fragment into the invitation route.
+        components.fragment = "token=\(normalized(token))"
         return components.url!
     }
 

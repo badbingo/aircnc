@@ -52,7 +52,7 @@ private struct OTPRequest: Encodable {
     let createUser: Bool
     let emailRedirectTo: String?
     let codeChallenge: String?
-    let codeChallengeMethod = "s256"
+    let codeChallengeMethod: String?
 
     enum CodingKeys: String, CodingKey {
         case email
@@ -141,7 +141,8 @@ final class SupabaseAPIClient: AuthServicing, AccountDataServicing {
                 email: email,
                 createUser: true,
                 emailRedirectTo: options.redirectTo?.absoluteString,
-                codeChallenge: options.codeChallenge
+                codeChallenge: options.codeChallenge,
+                codeChallengeMethod: options.codeChallenge == nil ? nil : "s256"
             ),
             accessToken: nil,
             expectedStatuses: Set(200...299)

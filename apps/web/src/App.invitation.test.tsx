@@ -46,6 +46,7 @@ describe('invitation auth callback', () => {
 
   it.each([
     ['/#/invite?token=callback-token'],
+    ['/invite.html#token=callback-token'],
     ['/?invite_callback=1&invite_token=callback-token'],
     ['/invite.html?token=callback-token'],
     ['/?token=callback-token'],

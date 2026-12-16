@@ -147,6 +147,53 @@ final class SupabaseAuthRequestTests: XCTestCase {
         let object = try XCTUnwrap(try JSONSerialization.jsonObject(with: body) as? [String: Any])
         XCTAssertEqual(object["email_redirect_to"] as? String, redirect.absoluteString)
         XCTAssertEqual(object["code_challenge"] as? String, "challenge")
+        XCTAssertEqual(object["code_challenge_method"] as? String, "s256")
+    }
+
+    func testEmailOTPWithoutPKCEOmitsChallengeMethod() async throws {
+        final class Capture: URLProtocol {
+            static var requestBody: Data?
+            override class func canInit(with request: URLRequest) -> Bool { true }
+            override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+            override func startLoading() {
+                if let body = request.httpBodyStream {
+                    body.open()
+                    var data = Data()
+                    let bufferSize = 4096
+                    let buffer = UnsafeMutablePointer<UInt8>.allocate(capacity: bufferSize)
+                    defer { buffer.deallocate() }
+                    while body.hasBytesAvailable {
+                        let count = body.read(buffer, maxLength: bufferSize)
+                        if count <= 0 { break }
+                        data.append(buffer, count: count)
+                    }
+                    Self.requestBody = data
+                } else {
+                    Self.requestBody = request.httpBody
+                }
+                let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!
+                client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+                client?.urlProtocol(self, didLoad: Data("{}".utf8))
+                client?.urlProtocolDidFinishLoading(self)
+            }
+            override func stopLoading() {}
+        }
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [Capture.self]
+        let session = URLSession(configuration: configuration)
+        let config = try PublicSupabaseConfig.read(environment: [
+            "AIRCNC_SUPABASE_URL": "https://example.supabase.co",
+            "AIRCNC_SUPABASE_ANON_KEY": "public-anon"
+        ], infoDictionary: nil, loadBundleResource: false)
+        let client = SupabaseAPIClient(config: config, session: session)
+        try await client.requestEmailCode(
+            email: "tenant@example.com",
+            options: EmailOTPOptions(redirectTo: URL(string: "https://aircnc.cc/invite?token=test-token"), codeChallenge: nil)
+        )
+        let body = try XCTUnwrap(Capture.requestBody)
+        let object = try XCTUnwrap(try JSONSerialization.jsonObject(with: body) as? [String: Any])
+        XCTAssertNil(object["code_challenge"])
+        XCTAssertNil(object["code_challenge_method"])
     }
 
     func testMembershipsRequestsAndDecodesRealUnitSummaries() async throws {
@@ -225,6 +272,13 @@ final class EmailLinkCallbackTests: XCTestCase {
         XCTAssertEqual(tokens.accessToken, "access")
         let code = URL(string: "https://www.aircnc.cc/auth/callback?code=abc")!
         XCTAssertEqual(EmailLinkCallbackParser.parse(code), .authorizationCode("abc"))
+        let inviteCode = URL(string: "https://aircnc.cc/invite?invite_callback=1&invite_token=invite-token&code=abc")!
+        XCTAssertEqual(EmailLinkCallbackParser.parse(inviteCode), .authorizationCode("abc"))
+        let inviteSession = URL(string: "https://aircnc.cc/invite?invite_callback=1&invite_token=invite-token#access_token=access&refresh_token=refresh")!
+        guard case let .implicitSession(tokens) = EmailLinkCallbackParser.parse(inviteSession) else {
+            return XCTFail("Expected invitation-route implicit session")
+        }
+        XCTAssertEqual(tokens.accessToken, "access")
     }
 
     func testParsesProviderErrorWithoutLeakingDetail() {

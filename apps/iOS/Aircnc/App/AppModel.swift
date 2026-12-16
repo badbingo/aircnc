@@ -288,22 +288,36 @@ final class AppModel: ObservableObject {
     }
 
     func handleOpenURL(_ url: URL) {
-        if let invitationToken = invitationToken(from: url) {
-            openInvitation(token: invitationToken)
+        let invitationToken = invitationToken(from: url)
+        let authRoute = EmailLinkCallbackParser.parse(url)
+        if invitationToken != nil && authRoute == .ignored {
+            openInvitation(token: invitationToken!)
             return
         }
         guard !isPreviewMode else { return }
-        guard let coordinator = session.emailLinks else { return }
+        guard let coordinator = session.emailLinks else {
+            if let invitationToken { openInvitation(token: invitationToken) }
+            return
+        }
         Task { @MainActor in
             do {
                 if let linkedSession = try await coordinator.handle(url) {
                     await session.activate(linkedSession)
-                    didCompleteAuthentication()
+                    if invitationToken != nil {
+                        openInvitation(token: invitationToken!)
+                    } else {
+                        didCompleteAuthentication()
+                    }
                 }
             } catch {
-                pendingLinkError = (error as? AircncError).map { AUTHErrorPresentation($0.kind) } ?? .invalidCredentials
-                screen = .auth
+                // An invitation link remains usable with an email code even
+                // when a cross-device PKCE callback cannot be exchanged.
+                if invitationToken == nil {
+                    pendingLinkError = (error as? AircncError).map { AUTHErrorPresentation($0.kind) } ?? .invalidCredentials
+                    screen = .auth
+                }
             }
+            if let invitationToken { openInvitation(token: invitationToken) }
         }
     }
 
@@ -323,6 +337,7 @@ final class AppModel: ObservableObject {
         let isInvitePage = url.path == "/invite.html"
             || url.path == "/invite"
             || (host == "aircnc.cc" && url.path == "/")
+            || (host == "www.aircnc.cc" && url.path == "/")
             || url.scheme?.lowercased() == "aircnc"
         guard isInvitePage || url.scheme?.lowercased() == "aircnc" else { return nil }
         let token = InvitationToken.normalized(url.absoluteString)

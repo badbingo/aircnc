@@ -11,8 +11,10 @@ final class InvitationUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars.staticTexts["Unit home"].waitForExistence(timeout: 8))
         let access = app.buttons["property.tenant-access"]
         XCTAssertTrue(access.waitForExistence(timeout: 6))
+        XCTAssertTrue(access.staticTexts["Tenants & invitations"].waitForExistence(timeout: 3))
+        XCTAssertTrue(access.staticTexts["Create invite links and manage pending invitations and current tenants"].exists)
         access.tap()
-        XCTAssertTrue(app.navigationBars.staticTexts["Tenant access"].waitForExistence(timeout: 6))
+        XCTAssertTrue(app.navigationBars.staticTexts["Tenants & invitations"].waitForExistence(timeout: 6))
         XCTAssertTrue(app.descendants(matching: .any)["invitation.end-tenancy.tenancy-active-a"].waitForExistence(timeout: 6))
         capture("05-tenant-access-en")
 
@@ -31,6 +33,8 @@ final class InvitationUITests: XCTestCase {
         XCTAssertTrue(app.scrollViews["property.unit-home.scroll"].waitForExistence(timeout: 8))
         let access = app.buttons["property.tenant-access"]
         XCTAssertTrue(access.waitForExistence(timeout: 6))
+        XCTAssertTrue(access.staticTexts["租客与邀请"].waitForExistence(timeout: 3))
+        XCTAssertTrue(access.staticTexts["生成邀请链接，管理待接受邀请和现有房客"].exists)
         access.tap()
         XCTAssertTrue(app.textFields["invitation.email-field"].waitForExistence(timeout: 6))
 

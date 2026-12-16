@@ -175,11 +175,23 @@ struct TenantAccessView: View {
             }
 
             Picker(RentalOfferCopy.text(app.language, zh: "邀请类型", en: "Invitation type"), selection: $model.offerMode) {
-                Text(RentalOfferCopy.text(app.language, zh: "居住邀请", en: "Resident")).tag(false)
+                Text(RentalOfferCopy.text(app.language, zh: "居住访问", en: "Resident access")).tag(false)
                 Text(RentalOfferCopy.text(app.language, zh: "出租要约", en: "Rental offer")).tag(true)
             }
             .pickerStyle(.segmented)
             .accessibilityIdentifier("invitation.offer-mode")
+            Text(RentalOfferCopy.text(
+                app.language,
+                zh: model.offerMode
+                    ? "用于正式招租：包含租金、押金、租期和房屋规则；房客必须查看并接受这份固定版本。"
+                    : "仅开通该单元的房客访问，不包含租金、租期、押金或规则接受快照；正式招租请选择出租要约。",
+                en: model.offerMode
+                    ? "For a real tenancy: rent, deposit, lease dates and house rules. The tenant must review and accept this exact snapshot."
+                    : "Grants home access only, without rent, lease dates, deposit or a rules-acceptance snapshot. Use Rental offer for a real tenancy."
+            ))
+            .font(.caption2)
+            .foregroundStyle(Color.hpMuted)
+            .fixedSize(horizontal: false, vertical: true)
 
             if model.offerMode { offerEditor }
 
@@ -204,11 +216,6 @@ struct TenantAccessView: View {
                 .font(.caption2)
                 .foregroundStyle(Color.hpMuted)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(app.text(.invitationLeaseHelp))
-                .font(.caption2)
-                .foregroundStyle(Color.hpSubtle)
-                .fixedSize(horizontal: false, vertical: true)
-
             if role == .coTenant && !model.activeTenancies.isEmpty {
                 VStack(alignment: .leading, spacing: 7) {
                     Text(app.text(.homeSelectedUnit)).font(.caption.weight(.semibold))
@@ -239,7 +246,7 @@ struct TenantAccessView: View {
                     if model.isWorking { ProgressView().tint(.white) }
                     Text(model.offerMode
                          ? RentalOfferCopy.text(app.language, zh: "发送出租要约", en: "Send rental offer")
-                         : app.text(model.isWorking ? .invitationSendingEmail : .invitationCreate))
+                         : app.text(model.isWorking ? .invitationSendingEmail : .invitationSendEmail))
                 }
             }
             .buttonStyle(HPPrimaryButtonStyle())
@@ -342,10 +349,18 @@ struct TenantAccessView: View {
                     .foregroundStyle(Color.hpMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Text(app.text(.invitationManualLinkHelp))
-                .font(.caption2)
-                .foregroundStyle(Color.hpMuted)
-                .fixedSize(horizontal: false, vertical: true)
+            if model.emailRequestState == .requested
+                || model.emailRequestState == .failed
+                || model.emailRequestState == .rateLimited {
+                Button {
+                    Task { await model.resendCreatedInvitationEmail() }
+                } label: {
+                    Label(app.text(.invitationSendAgain), systemImage: "envelope.fill")
+                }
+                .buttonStyle(HPPrimaryButtonStyle())
+                .disabled(model.isWorking)
+                .accessibilityIdentifier("invitation.resend-email")
+            }
             Button {
                 model.copyCreatedLink()
             } label: {
@@ -353,18 +368,10 @@ struct TenantAccessView: View {
             }
             .buttonStyle(HPSecondaryButtonStyle())
             .accessibilityIdentifier("invitation.copy-link")
-            if model.emailRequestState == .requested
-                || model.emailRequestState == .failed
-                || model.emailRequestState == .rateLimited {
-                Button {
-                    Task { await model.resendCreatedInvitationEmail() }
-                } label: {
-                    Label(app.text(.invitationSendAgain), systemImage: "envelope.arrow.triangle.branch")
-                }
-                .font(.caption.weight(.semibold))
-                .disabled(model.isWorking)
-                .accessibilityIdentifier("invitation.resend-email")
-            }
+            Text(app.text(.invitationManualLinkHelp))
+                .font(.caption2)
+                .foregroundStyle(Color.hpMuted)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .hpCard(padding: 17)
         .overlay(RoundedRectangle(cornerRadius: HPRadius.card).stroke(Color.hpGreen.opacity(0.45)))
