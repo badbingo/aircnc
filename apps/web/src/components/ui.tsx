@@ -26,11 +26,13 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   fullWidth?: boolean;
 };
 
-export function Button({ variant = 'primary', icon, fullWidth, className = '', children, ...props }: ButtonProps) {
-  return <button className={`button button--${variant} ${fullWidth ? 'button--full' : ''} ${className}`} {...props}>
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  { variant = 'primary', icon, fullWidth, className = '', children, ...props }, ref,
+) {
+  return <button ref={ref} className={`button button--${variant} ${fullWidth ? 'button--full' : ''} ${className}`} {...props}>
     <span>{children}</span>{icon && <Icon name={icon} size={19} />}
   </button>;
-}
+});
 
 export function Card({ children, className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={`card ${className}`} {...props}>{children}</div>;

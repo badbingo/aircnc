@@ -25,6 +25,7 @@ test-results/
 build/
 DerivedData/
 .build/
+.build-derived/
 *.xcuserstate
 xcuserdata/
 Aircnc.xcodeproj/project.xcworkspace/xcuserdata/
@@ -33,6 +34,10 @@ Aircnc.xcodeproj/xcuserdata/
 # Supabase local state
 supabase/.branches/
 supabase/.temp/
+
+# Python test/generator caches
+__pycache__/
+*.py[cod]
 
 # macOS
 .DS_Store

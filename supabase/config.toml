@@ -90,7 +90,7 @@ openai_api_key = "env(OPENAI_API_KEY)"
 
 # Email testing server. Emails sent with the local dev setup are not actually sent - rather, they
 # are monitored, and you can view the emails that would have been sent from the web interface.
-[inbucket]
+[local_smtp]
 enabled = true
 # Port to use for the email testing server web interface.
 port = 54324
@@ -122,7 +122,7 @@ enabled = true
 # in emails.
 site_url = "http://127.0.0.1:3000"
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-additional_redirect_urls = ["https://127.0.0.1:3000"]
+additional_redirect_urls = ["https://127.0.0.1:3000", "aircnc://auth/callback"]
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
 jwt_expiry = 3600
 # Path to JWT signing key. DO NOT commit your signing keys file to git.
@@ -193,10 +193,28 @@ otp_expiry = 3600
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
 
-# Uncomment to customize email template
-# [auth.email.template.invite]
-# subject = "You have been invited"
-# content_path = "./supabase/templates/invite.html"
+# Branded authentication email. Hosted projects also require custom SMTP or a
+# Send Email Hook before these templates can replace the default provider UI.
+[auth.email.template.magic_link]
+subject = "Your Aircnc sign-in link"
+content_path = "./supabase/templates/auth-sign-in.html"
+
+[auth.email.template.confirmation]
+subject = "Confirm your Aircnc account"
+content_path = "./supabase/templates/auth-confirm-signup.html"
+
+# Hosted Supabase Auth -> Resend SMTP. Enable only after Resend verifies
+# send.aircnc.cc. Keep this disabled for local inbox capture above. For a
+# hosted `supabase config push`, put RESEND_API_KEY in the gitignored root
+# .env first; never commit the key or put it in web/iOS configuration.
+# [auth.email.smtp]
+# enabled = true
+# host = "smtp.resend.com"
+# port = 465
+# user = "resend"
+# pass = "env(RESEND_API_KEY)"
+# admin_email = "noreply@send.aircnc.cc"
+# sender_name = "Aircnc"
 
 [auth.sms]
 # Allow/disallow new user signups via SMS to your project.
@@ -331,6 +349,17 @@ deno_version = 2
 
 [functions.health]
 enabled = true
+verify_jwt = false
+
+[functions.translate-text]
+enabled = true
+# The function validates the user JWT and per-resource database access itself.
+verify_jwt = true
+
+[functions.dispatch-notifications]
+enabled = true
+# Worker authenticates the service-role JWT or X-Cron-Secret itself. Ordinary
+# user JWTs and anonymous requests are rejected inside the function.
 verify_jwt = false
 
 [analytics]

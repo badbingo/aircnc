@@ -41,7 +41,11 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     t: (key, variables) => {
       let value = dictionaries[language][key] ?? dictionaries.en[key] ?? key;
       for (const [name, replacement] of Object.entries(variables ?? {})) {
-        value = value.replaceAll(`{${name}}`, String(replacement));
+        // Shared Copy uses {{name}} for newer templates and {name} for older
+        // ones. Replace the double-brace form first to avoid leaving braces.
+        value = value
+          .replaceAll(`{{${name}}}`, String(replacement))
+          .replaceAll(`{${name}}`, String(replacement));
       }
       return value;
     },

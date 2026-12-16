@@ -126,7 +126,8 @@ struct HPBadge: View {
             Circle().fill(tone.foreground).frame(width: 5, height: 5)
             Text(text)
                 .font(.caption2.weight(.semibold))
-                .fixedSize(horizontal: true, vertical: false)
+                .fixedSize(horizontal: false, vertical: true)
+                .multilineTextAlignment(.leading)
         }
         .foregroundStyle(tone.foreground)
         .padding(.horizontal, 8)
@@ -161,6 +162,244 @@ struct HPSectionTitle: View {
             }
         }
         .padding(.top, 8)
+    }
+}
+
+struct HPServiceIcon: View {
+    let systemName: String
+    var tone: HPBadgeTone = .success
+    var size: CGFloat = 42
+
+    private var colors: (foreground: Color, background: Color) {
+        switch tone {
+        case .neutral: (Color.hpMuted, Color(hex: 0xf0f1ed))
+        case .info: (Color.hpBlue, Color.hpBlueSoft)
+        case .success: (Color.hpGreen, Color.hpGreenSoft)
+        case .warning: (Color.hpAmber, Color.hpAmberSoft)
+        case .danger: (Color.hpRed, Color.hpRedSoft)
+        }
+    }
+
+    var body: some View {
+        Image(systemName: systemName)
+            .font(.system(size: size * 0.4, weight: .semibold))
+            .foregroundStyle(colors.foreground)
+            .frame(width: size, height: size)
+            .background(colors.background)
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+            .accessibilityHidden(true)
+    }
+}
+
+struct HPServicePageIntro: View {
+    let icon: String
+    let title: String
+    let subtitle: String
+    var detail: String?
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 13) {
+            HPServiceIcon(systemName: icon, size: 46)
+            VStack(alignment: .leading, spacing: 5) {
+                Text(title)
+                    .font(.title3.bold())
+                    .foregroundStyle(Color.hpInk)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(Color.hpMuted)
+                    .lineSpacing(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let detail {
+                    Label(detail, systemImage: "iphone")
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(Color.hpMuted)
+                        .padding(.top, 1)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(16)
+        .background(
+            LinearGradient(
+                colors: [Color.hpGreenSoft.opacity(0.9), Color.hpPaper],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+        )
+        .clipShape(RoundedRectangle(cornerRadius: HPRadius.card, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: HPRadius.card, style: .continuous)
+                .stroke(Color.hpLine.opacity(0.8), lineWidth: 1)
+        }
+    }
+}
+
+struct HPServiceSection<Content: View>: View {
+    let title: String
+    let icon: String
+    @ViewBuilder var content: Content
+    var footnote: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 13) {
+            HStack(spacing: 8) {
+                Image(systemName: icon)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Color.hpGreen)
+                    .frame(width: 24, height: 24)
+                    .background(Color.hpGreenSoft)
+                    .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                Text(title)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(Color.hpInk)
+                Spacer(minLength: 0)
+            }
+            .accessibilityAddTraits(.isHeader)
+
+            content
+
+            if let footnote {
+                Text(footnote)
+                    .font(.caption2)
+                    .foregroundStyle(Color.hpMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(16)
+        .background(Color.hpPaper)
+        .clipShape(RoundedRectangle(cornerRadius: HPRadius.card, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: HPRadius.card, style: .continuous)
+                .stroke(Color.hpLine, lineWidth: 1)
+        }
+    }
+}
+
+struct HPServiceField<Content: View>: View {
+    let label: String
+    @ViewBuilder var content: Content
+    var hint: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            Text(label)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Color.hpMuted)
+            content
+                .font(.subheadline)
+                .foregroundStyle(Color.hpInk)
+                .frame(minHeight: 24)
+            if let hint {
+                Text(hint)
+                    .font(.caption2)
+                    .foregroundStyle(Color.hpSubtle)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+struct HPServiceMetaRow: View {
+    let icon: String
+    let text: String
+    var tone: HPBadgeTone = .neutral
+
+    var body: some View {
+        Label {
+            Text(text)
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: icon)
+                .foregroundStyle(tone.foreground)
+        }
+        .font(.caption)
+        .foregroundStyle(Color.hpMuted)
+        .lineSpacing(2)
+    }
+}
+
+struct HPServiceToolbarButtonStyle: ButtonStyle {
+    var iconOnly = false
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Color.hpGreenDark)
+            .frame(minWidth: 44, minHeight: 44)
+            .padding(.horizontal, iconOnly ? 0 : 4)
+            .contentShape(Rectangle())
+            .opacity(configuration.isPressed ? 0.55 : 1)
+    }
+}
+
+typealias HPServiceToolbarIconButtonStyle = HPServiceToolbarButtonStyle
+
+struct HPServiceFilterChip: View {
+    let title: String
+    let isSelected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.caption.weight(.semibold))
+                .lineLimit(1)
+                .padding(.horizontal, 13)
+                .frame(minHeight: 38)
+                .background(isSelected ? Color.hpGreen : Color.hpPaper)
+                .foregroundStyle(isSelected ? Color.white : Color.hpMuted)
+                .clipShape(Capsule())
+                .overlay {
+                    Capsule().stroke(isSelected ? Color.clear : Color.hpLine, lineWidth: 1)
+                }
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+struct HPServiceSummaryItem: Identifiable {
+    let id: String
+    let value: String
+    let label: String
+    let icon: String
+    var tone: HPBadgeTone = .success
+}
+
+struct HPServiceSummaryStrip: View {
+    let items: [HPServiceSummaryItem]
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                VStack(spacing: 5) {
+                    HStack(spacing: 5) {
+                        Image(systemName: item.icon)
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(item.tone.foreground)
+                        Text(item.value)
+                            .font(.headline.monospacedDigit())
+                            .foregroundStyle(Color.hpInk)
+                    }
+                    Text(item.label)
+                        .font(.caption2)
+                        .foregroundStyle(Color.hpMuted)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+                .frame(maxWidth: .infinity)
+                if index < items.count - 1 {
+                    Rectangle()
+                        .fill(Color.hpLine)
+                        .frame(width: 1, height: 30)
+                }
+            }
+        }
+        .padding(.vertical, 13)
+        .padding(.horizontal, 8)
+        .hpCard(padding: 0)
     }
 }
 

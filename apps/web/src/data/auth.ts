@@ -1,5 +1,5 @@
 import type { AuthError, Session, User } from '@supabase/supabase-js';
-import { getSupabase } from './supabase';
+import { getInvitationEmailSupabase, getSupabase } from './supabase';
 import type { Membership, Profile } from '../domain/auth';
 
 export type AuthErrorCode = 'invalid' | 'rateLimit' | 'network' | 'unknown';
@@ -10,15 +10,28 @@ export function classifyAuthError(error: unknown): AuthErrorCode {
   const code = authError?.code ?? '';
   const message = (authError?.message ?? '').toLowerCase();
   if (status === 429 || code.includes('rate') || message.includes('too many')) return 'rateLimit';
+  const schemaCodes = new Set(['42703', '42P01', 'PGRST205', 'PGRST204']);
+  const missingDatabaseObject = message.includes('does not exist')
+    && ['column ', 'relation ', 'function ', 'table '].some(object => message.includes(object));
+  if (schemaCodes.has(code) || missingDatabaseObject || message.includes('could not find the table') || message.includes('schema cache')) return 'unknown';
   if (status === 400 || status === 401 || status === 403 || code.includes('otp') || message.includes('invalid') || message.includes('expired')) return 'invalid';
   if (message.includes('fetch') || message.includes('network') || message.includes('load failed')) return 'network';
   return 'unknown';
 }
 
-export async function requestEmailCode(email: string): Promise<void> {
+export async function requestEmailCode(email: string, emailRedirectTo?: string): Promise<void> {
   const { error } = await getSupabase().auth.signInWithOtp({
     email,
-    options: { shouldCreateUser: true },
+    options: { shouldCreateUser: true, ...(emailRedirectTo ? { emailRedirectTo } : {}) },
+  });
+  if (error) throw error;
+}
+
+/** Landlord-initiated invitation mail only; use the cross-device implicit client. */
+export async function requestInvitationEmailCode(email: string, emailRedirectTo: string): Promise<void> {
+  const { error } = await getInvitationEmailSupabase().auth.signInWithOtp({
+    email,
+    options: { shouldCreateUser: true, emailRedirectTo },
   });
   if (error) throw error;
 }
@@ -64,12 +77,32 @@ export async function updateProfile(userId: string, profile: Pick<Profile, 'disp
   if (error) throw error;
 }
 
+const CURRENT_MEMBERSHIP_COLUMNS = 'membership_id, property_id, property_name, unit_id, unit_name, tenancy_id, role, status, joined_at, usage_mode, active_tenancy_id, bedrooms, bathrooms, square_feet, unit_status, city, state, property_type, property_archived_at, unit_summaries';
+const LEGACY_MEMBERSHIP_COLUMNS = 'membership_id, property_id, property_name, unit_id, unit_name, tenancy_id, role, status, joined_at';
+
+function missingUsageMigration(error: { code?: string; message?: string } | null): boolean {
+  if (!error) return false;
+  const message = error.message ?? '';
+  return error.code === '42703'
+    || (/column .* does not exist/i.test(message) && /usage_mode|active_tenancy_id|bedrooms|bathrooms|square_feet|unit_status|city|state|property_type|property_archived_at/.test(message));
+}
+
 export async function loadMemberships(): Promise<Membership[]> {
-  const { data, error } = await getSupabase()
+  const client = getSupabase();
+  const current = await client
     .from('memberships')
-    .select('membership_id, property_id, property_name, unit_id, unit_name, tenancy_id, role, status, joined_at')
+    .select(CURRENT_MEMBERSHIP_COLUMNS)
     .order('property_name', { ascending: true })
     .order('unit_name', { ascending: true });
-  if (error) throw error;
-  return (data ?? []) as Membership[];
+  if (!current.error) return (current.data ?? []) as Membership[];
+  // Keep login usable before the explicitly authorized usage-mode migration is
+  // deployed. Missing optional fields deliberately remain null → unknown.
+  if (!missingUsageMigration(current.error)) throw current.error;
+  const legacy = await client
+    .from('memberships')
+    .select(LEGACY_MEMBERSHIP_COLUMNS)
+    .order('property_name', { ascending: true })
+    .order('unit_name', { ascending: true });
+  if (legacy.error) throw legacy.error;
+  return (legacy.data ?? []) as Membership[];
 }

@@ -26,9 +26,31 @@ targets:
     platform: iOS
     sources:
       - path: apps/iOS/Aircnc
+    preBuildScripts:
+      - name: Generate public Supabase resource (untracked local env)
+        script: |
+          set -euo pipefail
+          RESOURCE_DIR="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
+          OUT="${RESOURCE_DIR}/AircncPublicConfiguration.plist"
+          mkdir -p "$RESOURCE_DIR"
+          rm -f "$OUT"
+          ENV_FILE="${SRCROOT}/apps/web/.env.local"
+          URL_VALUE="${AIRCNC_SUPABASE_URL:-}"
+          KEY_VALUE="${AIRCNC_SUPABASE_ANON_KEY:-}"
+          if { [ -z "$URL_VALUE" ] || [ -z "$KEY_VALUE" ]; } && [ -f "$ENV_FILE" ]; then
+            URL_VALUE="$(sed -n 's/^VITE_SUPABASE_URL=//p' "$ENV_FILE" | head -n 1)"
+            KEY_VALUE="$(sed -n 's/^VITE_SUPABASE_ANON_KEY=//p' "$ENV_FILE" | head -n 1)"
+          fi
+          if [ -n "$URL_VALUE" ] && [ -n "$KEY_VALUE" ]; then
+            /usr/libexec/PlistBuddy -c "Add :AircncSupabaseURL string ${URL_VALUE}" "$OUT"
+            /usr/libexec/PlistBuddy -c "Add :AircncSupabaseAnonKey string ${KEY_VALUE}" "$OUT"
+          fi
+        basedOnDependencyAnalysis: false
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.jnostudio.aircnc
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        INFOPLIST_FILE: apps/iOS/Aircnc/Supporting/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_NSPhotoLibraryUsageDescription: Aircnc uses photos so you can share property details and repair images.
         INFOPLIST_KEY_NSCameraUsageDescription: Aircnc uses the camera to take repair and property photos.

@@ -47,6 +47,7 @@ struct HPRoleOption: View {
     @EnvironmentObject private var app: AppModel
     let role: UserRole
     let selected: Bool
+    var compact = false
 
     private var icon: String { role == .landlord ? "building.2.fill" : "key.fill" }
     private var title: CopyKey { role == .landlord ? .roleLandlordTitle : .roleTenantTitle }
@@ -56,36 +57,90 @@ struct HPRoleOption: View {
         Button {
             app.selectedRole = role
         } label: {
-            HStack(alignment: .top, spacing: 13) {
+            HStack(alignment: .center, spacing: compact ? 10 : 13) {
                 Image(systemName: icon)
-                    .font(.title3)
-                    .frame(width: 43, height: 43)
+                    .font(compact ? .subheadline : .title3)
+                    .frame(width: compact ? 34 : 43, height: compact ? 34 : 43)
                     .background(role == .landlord ? Color.hpGreenSoft : Color(hex: 0xf3eadb))
                     .foregroundStyle(role == .landlord ? Color.hpGreen : Color(hex: 0x987032))
-                    .clipShape(RoundedRectangle(cornerRadius: 13))
-                VStack(alignment: .leading, spacing: 5) {
+                    .clipShape(RoundedRectangle(cornerRadius: compact ? 10 : 13))
+                VStack(alignment: .leading, spacing: compact ? 2 : 5) {
                     Text(app.text(title)).font(.subheadline.weight(.semibold)).foregroundStyle(Color.hpInk)
                     Text(app.text(descriptionKey))
-                        .font(.caption)
+                        .font(compact ? .caption2 : .caption)
                         .foregroundStyle(Color.hpMuted)
+                        .lineLimit(compact ? 1 : nil)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer(minLength: 18)
+                Spacer(minLength: 10)
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                     .foregroundStyle(selected ? Color.hpGreen : Color(hex: 0xc8d0c9))
                     .font(.title3)
             }
-            .padding(15)
+            .padding(compact ? 11 : 15)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(selected ? Color(hex: 0xf0f6ef) : Color(hex: 0xfafaf6))
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: compact ? 13 : 16, style: .continuous))
             .overlay {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                RoundedRectangle(cornerRadius: compact ? 13 : 16, style: .continuous)
                     .stroke(selected ? Color.hpGreen : Color(hex: 0xe8e9e2), lineWidth: selected ? 1.5 : 1)
             }
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+struct UnsavedFormCloseGuard {
+    private(set) var pendingClose: (() -> Void)?
+    var isConfirmingDiscard = false
+
+    mutating func requestClose(isDirty: Bool, isSaving: Bool = false, close: @escaping () -> Void) {
+        guard !isSaving else { return }
+        guard isDirty else { close(); return }
+        pendingClose = close
+        isConfirmingDiscard = true
+    }
+
+    mutating func cancel() {
+        pendingClose = nil
+        isConfirmingDiscard = false
+    }
+
+    mutating func discard() {
+        let action = pendingClose
+        pendingClose = nil
+        isConfirmingDiscard = false
+        action?()
+    }
+}
+
+private struct UnsavedFormCloseAlert: ViewModifier {
+    @Binding var guardState: UnsavedFormCloseGuard
+    let language: AppLanguage
+
+    func body(content: Content) -> some View {
+        content.alert(
+            L10n.text(language, zh: "放弃未保存的修改？", en: "Discard unsaved changes?"),
+            isPresented: $guardState.isConfirmingDiscard
+        ) {
+            Button(L10n.text(language, zh: "继续编辑", en: "Keep editing"), role: .cancel) {
+                guardState.cancel()
+            }
+            .accessibilityIdentifier("unsaved.keep-editing")
+            Button(L10n.text(language, zh: "放弃修改", en: "Discard changes"), role: .destructive) {
+                guardState.discard()
+            }
+            .accessibilityIdentifier("unsaved.discard")
+        } message: {
+            Text(L10n.text(language, zh: "当前表单还有未保存的内容。放弃后将无法恢复。", en: "This form has unsaved changes. They will be lost if you discard them."))
+        }
+    }
+}
+
+extension View {
+    func unsavedFormCloseAlert(_ guardState: Binding<UnsavedFormCloseGuard>, language: AppLanguage) -> some View {
+        modifier(UnsavedFormCloseAlert(guardState: guardState, language: language))
     }
 }
 

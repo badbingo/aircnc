@@ -17,12 +17,16 @@ export function readPublicSupabaseConfig(
 }
 
 let client: SupabaseClient | null = null;
+let invitationEmailClient: SupabaseClient | null = null;
 
 export function getSupabase(): SupabaseClient {
   if (!client) {
     const { url, anonKey } = readPublicSupabaseConfig();
     client = createClient(url, anonKey, {
       auth: {
+        // Invitation mail uses implicit links so another device needs no PKCE
+        // verifier. Keep the main client able to consume that same fragment.
+        flowType: 'implicit',
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true,
@@ -30,4 +34,25 @@ export function getSupabase(): SupabaseClient {
     });
   }
   return client;
+}
+
+/**
+ * Invitation emails are often opened on another device. Implicit redirects do
+ * not depend on a PKCE verifier left in the sender's browser, and this client
+ * must never read or persist the landlord's existing session.
+ */
+export function getInvitationEmailSupabase(): SupabaseClient {
+  if (!invitationEmailClient) {
+    const { url, anonKey } = readPublicSupabaseConfig();
+    invitationEmailClient = createClient(url, anonKey, {
+      auth: {
+        flowType: 'implicit',
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
+        storageKey: 'aircnc.invitation-email',
+      },
+    });
+  }
+  return invitationEmailClient;
 }

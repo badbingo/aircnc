@@ -1,21 +1,25 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import type { Session } from '@supabase/supabase-js';
 import { useI18n, type CopyKey } from '../../lib/i18n';
 import { Brand, Button, Field, LanguageToggle } from '../../components/ui';
-import { classifyAuthError, requestEmailCode, verifyEmailCode } from '../../data/auth';
+import { classifyAuthError, requestEmailCode, requestInvitationEmailCode, verifyEmailCode } from '../../data/auth';
+import { invitationCallbackURL, recoverInvitationToken, storedInvitationToken } from '../../data/invitationLink';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Props = {
-  onAuthenticated: () => void;
+  onAuthenticated: (session: Session) => void;
   onBack: () => void;
-  onOpenGallery: () => void;
+  onOpenGallery?: () => void;
   onApple?: () => void;
   appleAvailable?: boolean;
+  returnToInvite?: boolean;
+  initialEmail?: string;
 };
 
-export function AuthView({ onAuthenticated, onBack, onOpenGallery, onApple, appleAvailable = false }: Props) {
+export function AuthView({ onAuthenticated, onBack, onOpenGallery, onApple, appleAvailable = false, returnToInvite = false, initialEmail = '' }: Props) {
   const { t } = useI18n();
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(initialEmail);
   const [code, setCode] = useState('');
   const [stage, setStage] = useState<'email' | 'code'>('email');
   const [busy, setBusy] = useState(false);
@@ -38,6 +42,13 @@ export function AuthView({ onAuthenticated, onBack, onOpenGallery, onApple, appl
     setError(kind === 'rateLimit' ? 'auth.errorRateLimit' : kind === 'network' ? 'auth.errorNetwork' : kind === 'invalid' ? 'auth.errorInvalid' : 'auth.errorNetwork');
   }
 
+  async function requestCode(targetEmail: string): Promise<void> {
+    const token = recoverInvitationToken() || storedInvitationToken();
+    const redirect = returnToInvite && token ? invitationCallbackURL(token) : undefined;
+    if (redirect) await requestInvitationEmailCode(targetEmail, redirect);
+    else await requestEmailCode(targetEmail);
+  }
+
   async function sendCode(event?: FormEvent) {
     event?.preventDefault();
     if (!EMAIL_PATTERN.test(email.trim())) {
@@ -47,7 +58,7 @@ export function AuthView({ onAuthenticated, onBack, onOpenGallery, onApple, appl
     setBusy(true);
     setError(null);
     try {
-      await requestEmailCode(email.trim());
+      await requestCode(email.trim());
       setStage('code');
       setResendAfter(30);
     } catch (requestError) {
@@ -66,8 +77,8 @@ export function AuthView({ onAuthenticated, onBack, onOpenGallery, onApple, appl
     setBusy(true);
     setError(null);
     try {
-      await verifyEmailCode(email.trim(), code.trim());
-      onAuthenticated();
+      const current = await verifyEmailCode(email.trim(), code.trim());
+      onAuthenticated(current);
     } catch (verifyError) {
       handleError(verifyError);
     } finally {
@@ -80,7 +91,7 @@ export function AuthView({ onAuthenticated, onBack, onOpenGallery, onApple, appl
     setBusy(true);
     setError(null);
     try {
-      await requestEmailCode(email.trim());
+      await requestCode(email.trim());
       setResendAfter(30);
     } catch (requestError) {
       handleError(requestError);
@@ -92,7 +103,7 @@ export function AuthView({ onAuthenticated, onBack, onOpenGallery, onApple, appl
   return <main className="auth-page">
     <header className="welcome-header">
       <Brand />
-      <div className="welcome-header__actions"><button className="text-button welcome-gallery-link" onClick={onOpenGallery}>{t('welcome.gallery')}</button><LanguageToggle /></div>
+      <div className="welcome-header__actions">{onOpenGallery && <button className="text-button welcome-gallery-link" onClick={onOpenGallery}>{t('welcome.gallery')}</button>}<LanguageToggle /></div>
     </header>
     <section className="auth-card" aria-labelledby="auth-title">
       <button className="text-button auth-back" onClick={onBack}>← {t('common.back')}</button>
@@ -113,8 +124,9 @@ export function AuthView({ onAuthenticated, onBack, onOpenGallery, onApple, appl
           <button type="button" className="text-button" onClick={resend} disabled={resendAfter > 0 || busy}>{resendAfter > 0 ? t('auth.resendIn', { seconds: resendAfter }) : t('auth.resend')}</button>
         </div>
       </form>}
+      <p className="auth-email-link-hint">{t('auth.emailLinkHint')}</p>
       {appleAvailable && <><div className="auth-divider"><span /></div><Button variant="secondary" fullWidth onClick={onApple}>{t('auth.apple')}</Button></>}
-      <p className="auth-dev-hint">{t('auth.devHint')}</p>
+      {import.meta.env.DEV && <p className="auth-dev-hint">{t('auth.devHint')}</p>}
     </section>
   </main>;
 }

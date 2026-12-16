@@ -8,7 +8,7 @@ Deno.serve(async (request: Request) => {
   let response: Response;
 
   if (request.method === 'OPTIONS') {
-    response = new Response(null, { status: 204, headers: securityHeaders(requestId) });
+    response = new Response(null, { status: 200, headers: securityHeaders(requestId) });
   } else if (request.method !== 'GET') {
     response = errorResponse(requestId, 405, 'Method not allowed', { Allow: 'GET, OPTIONS' });
   } else {
