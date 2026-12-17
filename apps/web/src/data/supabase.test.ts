@@ -9,6 +9,13 @@ describe('public Supabase configuration', () => {
     })).toEqual({ url: 'http://127.0.0.1:54321', anonKey: 'public-test-key' });
   });
 
+  it('uses the hermetic test configuration instead of local developer settings', () => {
+    expect(readPublicSupabaseConfig(import.meta.env)).toEqual({
+      url: 'http://127.0.0.1:54321',
+      anonKey: 'public-test-anon-key',
+    });
+  });
+
   it('rejects missing and placeholder configuration', () => {
     expect(() => readPublicSupabaseConfig({})).toThrow(/missing/i);
     expect(() => readPublicSupabaseConfig({

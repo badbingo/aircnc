@@ -8,6 +8,10 @@ on:
 jobs:
   web:
     runs-on: ubuntu-latest
+    env:
+      # Public browser keys. Vitest overrides these with localhost fixtures.
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

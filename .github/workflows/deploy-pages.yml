@@ -17,6 +17,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Public browser keys. Vitest overrides these with localhost fixtures.
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -30,11 +34,6 @@ jobs:
       - run: pnpm typecheck:web
       - run: pnpm test:web
       - run: pnpm build:web
-        env:
-          # Public browser keys only. If absent, the welcome and design preview
-          # still work and the sign-in screen explains that auth is not configured.
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       - name: Keep the custom domain on GitHub Pages
         run: |
           if [ -f CNAME ]; then cp CNAME apps/web/dist/CNAME; else printf 'aircnc.cc\n' > apps/web/dist/CNAME; fi
