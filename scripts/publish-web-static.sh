@@ -21,11 +21,18 @@ fi
 PUBLISH_DIR="$(mktemp -d /tmp/aircnc-static-pages.XXXXXX)"
 git clone --depth 1 https://github.com/badbingo/aircnc.git "$PUBLISH_DIR"
 
-# Exclude local source and README; --delete removes stale hashed assets.
-rsync -a --delete --exclude=.git --exclude=README.md \
+# Use checksums because openrsync's size+mtime quick check can skip an
+# index.html whose hashed asset references changed without changing size.
+rsync -a --delete --checksum \
+  --exclude=.git --exclude=README.md --exclude=.DS_Store --exclude='._*' \
   "$ROOT/apps/web/dist/" "$PUBLISH_DIR/"
 printf 'aircnc.cc\n' > "$PUBLISH_DIR/CNAME"
 touch "$PUBLISH_DIR/.nojekyll"
+
+if ! cmp -s "$ROOT/apps/web/dist/index.html" "$PUBLISH_DIR/index.html"; then
+  echo "Published index.html does not match the production build." >&2
+  exit 1
+fi
 
 cd "$PUBLISH_DIR"
 if git ls-files --others --exclude-standard | grep -E '\.(ts|tsx|jsx|swift|sql|py|yml|yaml|map)$'; then
