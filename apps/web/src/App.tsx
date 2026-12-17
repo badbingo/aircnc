@@ -357,7 +357,12 @@ export default function App({ previewOnly = false }: { previewOnly?: boolean }) 
       session={session}
       initialListingId={selectedMarketListing}
       onSignIn={() => signInTo('market')}
-      onBackHome={() => setScreen(session ? 'home' : 'welcome')}
+      onBackHome={() => {
+        const homeHash = session ? '#/properties' : '';
+        history.replaceState(null, '', `${window.location.pathname}${window.location.search}${homeHash}`);
+        rememberAcceptedHash(homeHash);
+        setScreen(session ? 'home' : 'welcome');
+      }}
       onOpenLandlordWorkspace={session ? () => setScreen('landlord-market') : () => signInTo('landlord-market')}
     />;
   }

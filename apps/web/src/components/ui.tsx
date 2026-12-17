@@ -7,8 +7,7 @@ import type { StatusTone } from '../domain/types';
 export function Brand({ compact = false }: { compact?: boolean }) {
   const { t } = useI18n();
   return <div className={`brand ${compact ? 'brand--compact' : ''}`}>
-    <span className="brand__mark" aria-hidden="true"><Icon name="home" size={21} /></span>
-    <span className="brand__name">{t('app.name')}</span>
+    <img className="brand__logo" src="/images/aircnc-logo.webp" width="1201" height="452" alt={t('app.name')} decoding="async" />
   </div>;
 }
 

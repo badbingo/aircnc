@@ -5,18 +5,11 @@ struct HPBrand: View {
     var compact = false
 
     var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "house.fill")
-                .font(.system(size: compact ? 16 : 18, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: compact ? 34 : 38, height: compact ? 34 : 38)
-                .background(Color.hpGreen)
-                .clipShape(RoundedRectangle(cornerRadius: compact ? 10 : 12, style: .continuous))
-            Text(app.text(.appName))
-                .font(.system(size: compact ? 19 : 21, weight: .bold, design: .rounded))
-                .foregroundStyle(Color.hpInk)
-        }
-        .accessibilityElement(children: .combine)
+        Image("AircncBrand")
+            .resizable()
+            .scaledToFit()
+            .frame(height: compact ? 39 : 45)
+            .accessibilityLabel(Text(app.text(.appName)))
     }
 }
 

@@ -41,6 +41,7 @@ enum CopyKey: String, CaseIterable {
     case commonAddUnit = "common.addUnit"
     case commonArchive = "common.archive"
     case commonBack = "common.back"
+    case commonBackHome = "common.backHome"
     case commonCancel = "common.cancel"
     case commonClearDate = "common.clearDate"
     case commonClose = "common.close"
@@ -1197,6 +1198,7 @@ enum CopyKey: String, CaseIterable {
     case settingsRole = "settings.role"
     case settingsRoleHelp = "settings.roleHelp"
     case settingsSignOut = "settings.signOut"
+    case settingsSignOutBody = "settings.signOutBody"
     case settingsSignOutError = "settings.signOutError"
     case settingsSubtitle = "settings.subtitle"
     case settingsTitle = "settings.title"
@@ -1211,9 +1213,13 @@ enum CopyKey: String, CaseIterable {
     case tasksMarketTitle = "tasks.marketTitle"
     case tasksOpenInbox = "tasks.openInbox"
     case tasksOpenLandlord = "tasks.openLandlord"
+    case tasksQuickAccess = "tasks.quickAccess"
     case tasksSubtitle = "tasks.subtitle"
     case tasksTitle = "tasks.title"
+    case tasksWelcomeBody = "tasks.welcomeBody"
+    case tasksWelcomeTitle = "tasks.welcomeTitle"
     case tenantHomeApplications = "tenantHome.applications"
+    case tenantHomeApplicationsBody = "tenantHome.applicationsBody"
     case tenantHomeCurrentHome = "tenantHome.currentHome"
     case tenantHomeEndedBody = "tenantHome.endedBody"
     case tenantHomeEndedTitle = "tenantHome.endedTitle"
@@ -1317,6 +1323,7 @@ enum CopyTable {
         "common.addUnit": "Add unit",
         "common.archive": "Archive",
         "common.back": "Back",
+        "common.backHome": "Back to home",
         "common.cancel": "Cancel",
         "common.clearDate": "Clear date",
         "common.close": "Close",
@@ -2473,6 +2480,7 @@ enum CopyTable {
         "settings.role": "Current role",
         "settings.roleHelp": "Switch workspace without changing the selected property or unit.",
         "settings.signOut": "Sign out",
+        "settings.signOutBody": "End this session. You will need to verify your identity to manage your homes again.",
         "settings.signOutError": "Could not sign out. Check your connection and try again.",
         "settings.subtitle": "Your account, language, role and notification preferences.",
         "settings.title": "Settings",
@@ -2487,9 +2495,13 @@ enum CopyTable {
         "tasks.marketTitle": "Rental applications",
         "tasks.openInbox": "Open notification inbox",
         "tasks.openLandlord": "Open listings & applications",
+        "tasks.quickAccess": "Quick access",
         "tasks.subtitle": "Notifications, repair follow-ups and application work in one place.",
         "tasks.title": "Tasks & updates",
+        "tasks.welcomeBody": "Important updates, home repairs and rental applications are organized here, ready when you are.",
+        "tasks.welcomeTitle": "What would you like to handle first?",
         "tenantHome.applications": "My applications",
+        "tenantHome.applicationsBody": "Follow your rental applications, provide requested information and review invitations from landlords.",
         "tenantHome.currentHome": "Current residence",
         "tenantHome.endedBody": "Ended tenancies retain only authorized read-only history. Your current invitations and applications remain available.",
         "tenantHome.endedTitle": "Rental history",
@@ -2592,6 +2604,7 @@ enum CopyTable {
         "common.addUnit": "添加单元",
         "common.archive": "归档",
         "common.back": "返回",
+        "common.backHome": "返回首页",
         "common.cancel": "取消",
         "common.clearDate": "清除日期",
         "common.close": "关闭",
@@ -3748,6 +3761,7 @@ enum CopyTable {
         "settings.role": "当前角色",
         "settings.roleHelp": "切换工作台不会改变已选房产或单元。",
         "settings.signOut": "退出登录",
+        "settings.signOutBody": "退出当前账号，需要重新验证后才能继续管理房屋。",
         "settings.signOutError": "无法退出，请检查网络后重试。",
         "settings.subtitle": "管理账号、语言、当前角色和通知偏好。",
         "settings.title": "设置",
@@ -3762,9 +3776,13 @@ enum CopyTable {
         "tasks.marketTitle": "租赁申请",
         "tasks.openInbox": "打开通知收件箱",
         "tasks.openLandlord": "打开招租与申请",
+        "tasks.quickAccess": "快捷入口",
         "tasks.subtitle": "集中查看通知、维修跟进和申请工作。",
         "tasks.title": "待办与更新",
+        "tasks.welcomeBody": "重要通知、房屋维修和租赁申请都已整理在这里，从一个清晰的入口继续。",
+        "tasks.welcomeTitle": "今天，想先处理哪一件事？",
         "tenantHome.applications": "我的申请",
+        "tenantHome.applicationsBody": "查看租赁申请、补充资料和房东邀请，继续处理当前进度。",
         "tenantHome.currentHome": "当前住所",
         "tenantHome.endedBody": "已结束租约仅保留获授权的只读历史；当前邀请和申请仍可查看。",
         "tenantHome.endedTitle": "历史租赁",

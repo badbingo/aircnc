@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { Button, Card, StatePanel } from '../../components/ui';
+import { Icon } from '../../components/Icon';
 import {
   getMarketplaceListing,
   isUuid,
@@ -244,6 +245,10 @@ export function MarketPage({ session, onSignIn, initialListingId = null, onBackH
   const nextListing = selectedFromResults ? listings[listings.indexOf(selectedFromResults) + 1] : null;
 
   return <main className="market-shell">
+    {onBackHome && <Button className="market-back-home" variant="ghost" onClick={() => requestDetailNavigation(onBackHome)}>
+      <Icon name="chevron" size={17} style={{ transform: 'rotate(180deg)' }} />
+      {t('market.backHome')}
+    </Button>}
     <header className="market-hero">
       <div className="market-hero__copy">
         <span className="market-eyebrow">AIRCNC · MARKET</span>
@@ -254,10 +259,12 @@ export function MarketPage({ session, onSignIn, initialListingId = null, onBackH
           <Button variant={view === 'mine' ? 'primary' : 'secondary'} onClick={() => requestDetailNavigation(() => { setView('mine'); setSelectedId(null); setDetail(null); })}>{t('market.myApplications')}</Button>
           <Button variant={view === 'inquiries' ? 'primary' : 'secondary'} onClick={() => requestDetailNavigation(() => { setView('inquiries'); setSelectedId(null); setDetail(null); })} data-testid="my-inquiries-tab">{t('market.myInquiries')}</Button>
           {onOpenLandlordWorkspace && <Button variant="ghost" onClick={() => requestDetailNavigation(onOpenLandlordWorkspace)}>{t('market.landlordWorkspace')}</Button>}
-          {onBackHome && <Button variant="ghost" onClick={() => requestDetailNavigation(onBackHome)}>Aircnc</Button>}
         </div>
       </div>
-      <div className="market-hero__privacy" role="note"><span aria-hidden="true">◎</span><p>{t('market.privacyNote')}</p></div>
+      <div className="market-hero__visual">
+        <img src="/images/market-home.webp" alt="" width="1600" height="1067" decoding="async" />
+        <div className="market-hero__privacy" role="note"><span aria-hidden="true">◎</span><p>{t('market.privacyNote')}</p></div>
+      </div>
     </header>
 
     {view === 'inquiries' ? <MyInquiries session={session} onSignIn={onSignIn} onOpenListing={id => openListing(id)} /> : view === 'mine' ? <MyApplications session={session} onSignIn={onSignIn} onOpenListing={id => openListing(id)} /> : <>
