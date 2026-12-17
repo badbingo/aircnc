@@ -1,4 +1,5 @@
 import { getSupabase, readPublicSupabaseConfig } from './supabase';
+import { parsePropertyScope, type PropertyScope } from './propertyScope';
 
 export type ShareableCategory =
   | 'check_in' | 'check_out' | 'parking_access' | 'utilities' | 'internet'
@@ -50,6 +51,8 @@ export type RentalDetails = {
 
 export type LandlordItem = {
   id: string;
+  property_id?: string;
+  unit_id?: string | null;
   category: ProfileCategory;
   title: string;
   body: string;
@@ -99,27 +102,51 @@ export async function searchMyRentalItems(tenancyId: string, query: string) {
   return (data ?? []) as Array<Pick<RentalItem, 'id' | 'category' | 'title' | 'body' | 'sort_order' | 'updated_at'> & { matched_field: 'title' | 'body' }>;
 }
 
-export async function listLandlordItems(unitId: string): Promise<LandlordItem[]> {
-  const { data, error } = await getSupabase()
-    .from('profile_items')
-    .select('id,category,title,body,sort_order,archived_at')
-    .eq('unit_id', unitId)
+function applyExactScope<T extends { eq: Function; is: Function }>(
+  query: T, scope: PropertyScope, column = 'unit_id',
+): T {
+  let next = query.eq('property_id', scope.propertyId);
+  next = scope.unitId === null ? next.is(column, null) : next.eq(column, scope.unitId);
+  return next;
+}
+
+export async function listLandlordItems(scopeInput: PropertyScope): Promise<LandlordItem[]> {
+  const scope = parsePropertyScope(scopeInput.propertyId, scopeInput.unitId);
+  const query = applyExactScope(
+    getSupabase()
+      .from('profile_items')
+      .select('id,property_id,unit_id,category,title,body,sort_order,archived_at'),
+    scope,
+  );
+  const { data, error } = await query
     .is('archived_at', null)
     .order('sort_order')
     .order('created_at');
   if (error) throw error;
-  return (data ?? []) as LandlordItem[];
+  const rows = (data ?? []) as LandlordItem[];
+  if (rows.some(row => row.property_id !== scope.propertyId || row.unit_id !== scope.unitId)) {
+    throw new Error('property_scope_mismatch');
+  }
+  return rows;
 }
 
-export async function listActiveTenancies(unitId: string): Promise<ActiveTenancy[]> {
-  const { data, error } = await getSupabase()
-    .from('tenancies')
-    .select('id,status,starts_on,ends_on')
-    .eq('unit_id', unitId)
+export async function listActiveTenancies(scopeInput: PropertyScope): Promise<ActiveTenancy[]> {
+  const scope = parsePropertyScope(scopeInput.propertyId, scopeInput.unitId);
+  const query = applyExactScope(
+    getSupabase()
+      .from('tenancies')
+      .select('id,property_id,unit_id,status,starts_on,ends_on'),
+    scope,
+  );
+  const { data, error } = await query
     .eq('status', 'active')
     .order('created_at', { ascending: false });
   if (error) throw error;
-  return (data ?? []) as ActiveTenancy[];
+  const rows = (data ?? []) as Array<ActiveTenancy & { property_id: string; unit_id: string | null }>;
+  if (rows.some(row => row.property_id !== scope.propertyId || row.unit_id !== scope.unitId)) {
+    throw new Error('property_scope_mismatch');
+  }
+  return rows;
 }
 
 export async function listActiveMembers(tenancyId: string): Promise<TenantMember[]> {
@@ -133,14 +160,21 @@ export async function listActiveMembers(tenancyId: string): Promise<TenantMember
   return (data ?? []) as TenantMember[];
 }
 
-export async function listItemGrants(unitId: string, tenancyId: string): Promise<ProfileGrant[]> {
-  const { data, error } = await getSupabase()
-    .from('profile_item_grants')
-    .select('id,profile_item_id,tenancy_id,member_id,revoked_at')
-    .eq('unit_id', unitId)
-    .eq('tenancy_id', tenancyId);
+export async function listItemGrants(scopeInput: PropertyScope, tenancyId: string): Promise<ProfileGrant[]> {
+  const scope = parsePropertyScope(scopeInput.propertyId, scopeInput.unitId);
+  const query = applyExactScope(
+    getSupabase()
+      .from('profile_item_grants')
+      .select('id,profile_item_id,tenancy_id,member_id,revoked_at,property_id,unit_id'),
+    scope,
+  );
+  const { data, error } = await query.eq('tenancy_id', tenancyId);
   if (error) throw error;
-  return (data ?? []) as ProfileGrant[];
+  const rows = (data ?? []) as Array<ProfileGrant & { property_id: string; unit_id: string | null }>;
+  if (rows.some(row => row.property_id !== scope.propertyId || row.unit_id !== scope.unitId)) {
+    throw new Error('property_scope_mismatch');
+  }
+  return rows;
 }
 
 export async function setItemGrant(itemId: string, tenancyId: string, enabled: boolean, memberId?: string | null): Promise<ProfileGrant> {
@@ -154,7 +188,7 @@ export async function setItemGrant(itemId: string, tenancyId: string, enabled: b
   return rpcRow(data as ProfileGrant | ProfileGrant[] | null);
 }
 
-export async function setUnitGrants(unitId: string, tenancyId: string, mode: 'all' | 'none' | 'recommended'): Promise<number> {
+export async function setUnitGrants(unitId: string | null, tenancyId: string, mode: 'all' | 'none' | 'recommended'): Promise<number> {
   const { data, error } = await getSupabase().rpc('set_unit_profile_grants', {
     p_unit_id: unitId,
     p_tenancy_id: tenancyId,

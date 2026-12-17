@@ -112,6 +112,9 @@ select pg_temp.check_true('resending application offer revokes only previous unu
  where o.id=(select id from app_offer_fixtures where key='second')
 )='pending');
 
+select pg_temp.back_postgres();
+update public.listings set status='published', published_at=now(), published_version=1
+where id='60000000-0000-0000-0000-000000002101';
 select pg_temp.become('30000000-0000-0000-0000-000000002102');
 with accepted as (
  select * from public.accept_rental_offer(
@@ -133,6 +136,22 @@ select pg_temp.check_true('accepted application offer keeps application/listing/
   and property_id='40000000-0000-0000-0000-000000002101'
   and unit_id='50000000-0000-0000-0000-000000002101' and status='active'
 ));
+select pg_temp.check_true('accepting offer rents and closes published marketing', (
+ select status='rented' and rented_at is not null from public.listings
+ where id='60000000-0000-0000-0000-000000002101'
+) and exists(
+ select 1 from public.listing_status_events
+ where listing_id='60000000-0000-0000-0000-000000002101'
+   and from_status='published' and to_status='rented'
+));
+select pg_temp.expect_app_offer_error('leased unit cannot receive another application','listing_not_available', $$
+ insert into public.applications(id,listing_id,applicant_id,form_version_id,form_snapshot,answers,client_submission_id,status)
+ values ('63000000-0000-0000-0000-000000002199','60000000-0000-0000-0000-000000002101','30000000-0000-0000-0000-000000002103','62000000-0000-0000-0000-000000002101','{"fields":[]}'::jsonb,'{}'::jsonb,'73000000-0000-0000-0000-000000002199','new')
+$$);
+select pg_temp.expect_app_offer_error('leased unit cannot be republished','active_tenancy_already_exists', $$
+ update public.listings set status='published', published_at=now(), published_version=2
+ where id='60000000-0000-0000-0000-000000002101'
+$$);
 select pg_temp.check_true('accepting offer marks application accepted exactly once', (
  select status='accepted' and last_status_at >= submitted_at
  from public.applications where id='63000000-0000-0000-0000-000000002101'
@@ -227,8 +246,12 @@ $$);
 select pg_temp.back_postgres();
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at) values
  ('30000000-0000-0000-0000-000000002106','00000000-0000-0000-0000-000000000001','authenticated','authenticated','app-offer-withdraw@test.invalid','x',now(),now(),now());
+insert into public.units(id,property_id,name)
+values ('50000000-0000-0000-0000-000000002106','40000000-0000-0000-0000-000000002101','C');
+insert into public.listings(id,property_id,unit_id,status,title,rent_amount,rent_currency)
+values ('60000000-0000-0000-0000-000000002106','40000000-0000-0000-0000-000000002101','50000000-0000-0000-0000-000000002106','draft','Withdraw synthetic listing',2500,'USD');
 insert into public.applications(id,listing_id,applicant_id,form_version_id,form_snapshot,answers,client_submission_id,status)
-values ('63000000-0000-0000-0000-000000002106','60000000-0000-0000-0000-000000002101','30000000-0000-0000-0000-000000002106','62000000-0000-0000-0000-000000002101','{"fields":[]}'::jsonb,'{}'::jsonb,'73000000-0000-0000-0000-000000002106','reviewing');
+values ('63000000-0000-0000-0000-000000002106','60000000-0000-0000-0000-000000002106','30000000-0000-0000-0000-000000002106','62000000-0000-0000-0000-000000002101','{"fields":[]}'::jsonb,'{}'::jsonb,'73000000-0000-0000-0000-000000002106','reviewing');
 insert into public.application_status_events(application_id,actor_id,from_status,to_status)
 values ('63000000-0000-0000-0000-000000002106','30000000-0000-0000-0000-000000002106',null,'new'),
        ('63000000-0000-0000-0000-000000002106','30000000-0000-0000-0000-000000002101','new','reviewing');

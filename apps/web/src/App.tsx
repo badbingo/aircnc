@@ -90,6 +90,7 @@ export default function App({ previewOnly = false }: { previewOnly?: boolean }) 
   const [inviteToken, setInviteToken] = useState(() => recoverInvitationToken());
   const [initialAuthReturn] = useState(storedAuthReturn);
   const [screen, setScreen] = useState<Screen>(() => {
+    if (window.location.hash.startsWith('#/auth')) return 'auth';
     if (inviteToken || hasInvitationEntry()) return 'invite';
     return routeFromHash() ?? (hasAuthCallbackMaterial() ? initialAuthReturn.destination : 'welcome');
   });
@@ -130,6 +131,11 @@ export default function App({ previewOnly = false }: { previewOnly?: boolean }) 
         const next = recoverInvitationToken(window.location.search, hash);
         if (next) setInviteToken(next);
         setScreen('invite');
+        return true;
+      }
+      if (hash.startsWith('#/auth')) {
+        appHashRef.current = hash;
+        setScreen('auth');
         return true;
       }
       const route = routeFromHash(hash);
@@ -237,7 +243,7 @@ export default function App({ previewOnly = false }: { previewOnly?: boolean }) 
       if (!active) return;
       setSession(current);
       const pending = inviteTokenRef.current || storedInvitationToken();
-      if (pending && !invitationJustAcceptedRef.current) {
+      if (pending && !invitationJustAcceptedRef.current && (current || screenRef.current !== 'auth')) {
         setInviteToken(pending);
         setScreen('invite');
       } else if (current && screenRef.current !== 'invite') {
@@ -313,7 +319,14 @@ export default function App({ previewOnly = false }: { previewOnly?: boolean }) 
     return <InvitationLandingView
       token={inviteToken}
       session={session}
-      onSignIn={openInvitation}
+      onSignIn={email => {
+        // Keep the invite token for the post-auth return, but leave the
+        // invitation preview so the user can actually register or sign in.
+        setAuthEmail(email ?? '');
+        setAuthDestination('home');
+        history.replaceState(null, '', `${window.location.pathname}${window.location.search}#/auth`);
+        setScreen('auth');
+      }}
       onAuthenticated={async current => { handleAuthenticated(current); }}
       onTokenChange={token => { setInviteToken(token); setScreen('invite'); }}
       onAccepted={() => {

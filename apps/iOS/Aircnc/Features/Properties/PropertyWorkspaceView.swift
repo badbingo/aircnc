@@ -2867,9 +2867,18 @@ struct PropertyFormView: View {
                         badge: app.text(.propertyRentalPlanOptionalBadge)
                     ) {
                         VStack(alignment: .leading, spacing: 9) {
-                            LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
-                                ForEach(PropertyRentalIntent.allCases) { intent in
-                                    rentalIntentButton(intent)
+                            // Eagerly instantiate all four choices. LazyVGrid
+                            // omits off-screen nodes from the accessibility
+                            // hierarchy, making XCUITest/VoiceOver discovery
+                            // depend on the owner manually scrolling first.
+                            VStack(spacing: 8) {
+                                HStack(spacing: 8) {
+                                    rentalIntentButton(.undecided)
+                                    rentalIntentButton(.wholeHome)
+                                }
+                                HStack(spacing: 8) {
+                                    rentalIntentButton(.multiUnit)
+                                    rentalIntentButton(.notRenting)
                                 }
                             }
                             Text(rentalIntentHelp)

@@ -67,6 +67,8 @@ describe('invitation auth callback', () => {
     const { unmount } = renderApp();
     expect(await screen.findByRole('heading', { name: "You're invited to this home" })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Sign in or create account' }));
+    expect(await screen.findByRole('heading', { name: 'Your home, in one place.' })).toBeInTheDocument();
+    expect(window.location.hash).toBe('#/auth');
     expect(sessionStorage.getItem('aircnc.pendingInviteToken')).toBe('callback-token');
     unmount();
 
@@ -74,6 +76,30 @@ describe('invitation auth callback', () => {
     renderApp();
     await waitFor(() => expect(previewInvitation).toHaveBeenLastCalledWith('callback-token'));
     expect(await screen.findByRole('heading', { name: "You're invited to this home" })).toBeInTheDocument();
+  });
+
+  it('returns to the pending invitation when authentication completes on the auth screen', async () => {
+    window.history.replaceState(null, '', '/#/invite?token=callback-token');
+    let onSession: ((session: Awaited<ReturnType<typeof restoreSession>>) => void) | undefined;
+    vi.mocked(observeSession).mockImplementation(callback => {
+      onSession = callback;
+      return vi.fn();
+    });
+    const user = userEvent.setup();
+    renderApp();
+    await user.click(await screen.findByRole('button', { name: 'Sign in or create account' }));
+    expect(await screen.findByRole('heading', { name: 'Your home, in one place.' })).toBeInTheDocument();
+
+    onSession?.({ user: { id: 'user-1', email: 'tenant@example.com' } } as Awaited<ReturnType<typeof restoreSession>>);
+
+    expect(await screen.findByRole('heading', { name: "You're invited to this home" })).toBeInTheDocument();
+    expect(window.location.hash).toBe('#/invite?token=callback-token');
+  });
+
+  it('opens sign-in directly from an invitation URL after a fresh load', async () => {
+    window.history.replaceState(null, '', '/#/auth');
+    renderApp();
+    expect(await screen.findByRole('heading', { name: 'Your home, in one place.' })).toBeInTheDocument();
   });
 
   it('does not remove auth verification parameters while recovering invite_token', async () => {

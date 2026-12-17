@@ -72,7 +72,7 @@ export function marketErrorKey(error: unknown): MarketCopyKey {
   const code = error instanceof MarketplaceError ? error.code : '';
   if (code === 'authentication_required' || code === 'authentication_and_client_message_id_required') return 'market.errorAuth';
   if (code === 'network') return 'market.errorNetwork';
-  if (code === 'listing_not_available') return 'market.errorInquiryListingUnavailable';
+  if (code === 'listing_not_available' || code === 'active_tenancy_already_exists') return 'market.errorInquiryListingUnavailable';
   if (code === 'landlord_cannot_inquire_about_own_listing') return 'market.errorInquiryOwnListing';
   if (code === 'market_inquiry_closed') return 'market.errorInquiryClosed';
   if (code === 'market inquiry not found or access denied') return 'market.errorInquiryAccess';

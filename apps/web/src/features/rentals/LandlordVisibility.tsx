@@ -19,9 +19,10 @@ const categoryKey = (category: string): CopyKey => {
   return keys[category] ?? 'property.categoryOther';
 };
 
-type Props = { unitId: string; initialTenancyId?: string | null };
+type Props = { propertyId: string; unitId: string | null; initialTenancyId?: string | null };
 
-export function LandlordVisibility({ unitId, initialTenancyId }: Props) {
+export function LandlordVisibility({ propertyId, unitId, initialTenancyId }: Props) {
+  const scope = useMemo(() => ({ propertyId, unitId }), [propertyId, unitId]);
   const { t } = useI18n();
   const [tenancies, setTenancies] = useState<ActiveTenancy[]>([]);
   const [tenancyId, setTenancyId] = useState(initialTenancyId ?? '');
@@ -43,7 +44,7 @@ export function LandlordVisibility({ unitId, initialTenancyId }: Props) {
     setLoading(true);
     setError(false);
     try {
-      const [nextTenancies, nextItems] = await Promise.all([listActiveTenancies(unitId), listLandlordItems(unitId)]);
+      const [nextTenancies, nextItems] = await Promise.all([listActiveTenancies(scope), listLandlordItems(scope)]);
       if (!active()) return;
       setTenancies(nextTenancies);
       setItems(nextItems);
@@ -61,19 +62,19 @@ export function LandlordVisibility({ unitId, initialTenancyId }: Props) {
     return () => { active = false; };
     // load captures the current unit for this effect invocation.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [unitId]);
+  }, [scope]);
 
   useEffect(() => {
     if (!tenancyId) { setMembers([]); setGrants([]); return; }
     let active = true;
     setMemberId('');
-    Promise.all([listActiveMembers(tenancyId), listItemGrants(unitId, tenancyId)]).then(([nextMembers, nextGrants]) => {
+    Promise.all([listActiveMembers(tenancyId), listItemGrants(scope, tenancyId)]).then(([nextMembers, nextGrants]) => {
       if (!active) return;
       setMembers(nextMembers);
       setGrants(nextGrants);
     }).catch(() => { if (active) setError(true); });
     return () => { active = false; };
-  }, [unitId, tenancyId]);
+  }, [scope, tenancyId]);
 
   async function toggle(item: LandlordItem, enabled: boolean) {
     if (!tenancyId || !isShareableCategory(item.category)) return;
@@ -103,7 +104,7 @@ export function LandlordVisibility({ unitId, initialTenancyId }: Props) {
     setNotice('');
     try {
       await setUnitGrants(unitId, tenancyId, mode);
-      setGrants(await listItemGrants(unitId, tenancyId));
+      setGrants(await listItemGrants(scope, tenancyId));
       setNotice(t('visibility.bulkSaved'));
     } catch {
       setError(true);

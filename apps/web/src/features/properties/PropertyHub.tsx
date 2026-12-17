@@ -253,8 +253,8 @@ export function PropertyHub({ session, membership, propertyMemberships, initialS
           ? <InvitationManager key={`invite-${scopeKey}`} propertyId={membership.property_id} unitId={currentUnitId} tenancyId={membership.tenancy_id} unitName={currentUnit?.name ?? undefined} propertyName={membership.property_name} onDirtyChange={invitationDirtyChange} />
           : <Card><p>{t('propertyHub.selectUnitForInvitation')}</p>{activeUnits.map(unit => <Button key={unit.id} variant="secondary" onClick={() => selectUnit(unit.id)}>{unit.name}</Button>)}</Card>}
       </div>}
-      {section === 'sharing' && role === 'landlord' && (currentUnitId
-        ? <LandlordVisibility key={`visibility-${currentUnitId}`} unitId={currentUnitId} initialTenancyId={membership.tenancy_id} />
+      {section === 'sharing' && role === 'landlord' && (currentUnitId || wholeHomeConfirmed
+        ? <LandlordVisibility key={`visibility-${currentUnitId ?? 'property'}`} propertyId={membership.property_id} unitId={currentUnitId} initialTenancyId={membership.tenancy_id} />
         : <Card><p>{t('propertyHub.selectUnitForSharing')}</p></Card>)}
       {section === 'messages' && <div id="messages-section"><Messages key={`messages-${session.user.id}-${scopeKey}-${messageFocus?.tenancyId ?? (messageOverview || isPropertyOverview ? 'overview' : membership.tenancy_id) ?? 'landlord'}`} session={session} propertyId={membership.property_id} unitId={currentUnitId} overview={messageOverview || isPropertyOverview} tenancyId={messageFocus?.tenancyId ?? (messageOverview || isPropertyOverview ? null : membership.tenancy_id)} focusNonce={messageFocus?.nonce ?? 0} onUnreadSummary={onUnreadSummary} onTenancyUnavailable={onTenancyUnavailable} autoSelectFirst={!messageOverview && !isPropertyOverview} /></div>}
       {section === 'listings' && role === 'landlord' && <Card className="hub-listings-entry"><Icon name="search" size={28} /><h2>{t('propertyHub.quickListing')}</h2><p>{t('propertyHub.marketStatus')}</p><Button onClick={() => onOpenListingManager(currentUnitId, isPropertyOverview, layoutMode)}>{t('nav.listings')}</Button></Card>}

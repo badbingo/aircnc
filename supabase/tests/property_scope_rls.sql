@@ -492,12 +492,14 @@ select pg_temp.check_true('whole_home tenant reads landlord reply', exists(
 -- Listings/applications inherit and enforce the same property scope.
 -- ---------------------------------------------------------------------------
 select pg_temp.become('00000000-0000-0000-0000-000000000101');
+insert into public.units(id,property_id,name)
+values ('20000000-0000-0000-0000-000000000006','10000000-0000-0000-0000-000000000002','Vacant listing C');
 select pg_temp.expect_scope_error('owner cannot create listing for other property', $$
   select public.create_listing('20000000-0000-0000-0000-000000000003', '{}'::jsonb,
     '10000000-0000-0000-0000-000000000003')
 $$);
 with created as (
-  select * from public.create_listing('20000000-0000-0000-0000-000000000001', '{}'::jsonb,
+  select * from public.create_listing('20000000-0000-0000-0000-000000000006', '{}'::jsonb,
     '10000000-0000-0000-0000-000000000002')
 ), stored as (
   insert into scope_fixtures(key,id) select 'listing_a', id from created returning 1
@@ -505,7 +507,7 @@ with created as (
 select pg_temp.check_true('A listing created with inherited property/unit',
   (select count(*) from stored)=1
   and (select property_id from created)='10000000-0000-0000-0000-000000000002'
-  and (select unit_id from created)='20000000-0000-0000-0000-000000000001');
+  and (select unit_id from created)='20000000-0000-0000-0000-000000000006');
 select pg_temp.expect_success('owner saves A listing', $$
   select public.save_listing((select id from scope_fixtures where key='listing_a'),
     '{"title":"A test home","rent_amount":1000}'::jsonb)
@@ -524,7 +526,7 @@ with submitted as (
 select pg_temp.check_true('tenant A application inherits listing property/unit',
   (select count(*) from stored)=1
   and (select property_id from submitted)='10000000-0000-0000-0000-000000000002'
-  and (select unit_id from submitted)='20000000-0000-0000-0000-000000000001');
+  and (select unit_id from submitted)='20000000-0000-0000-0000-000000000006');
 
 select pg_temp.back_postgres();
 with inserted as (
@@ -542,7 +544,7 @@ with inserted as (
 )
 select pg_temp.check_true('application spoofed cross-property scope normalized to listing',
   (select property_id from inserted)='10000000-0000-0000-0000-000000000002'
-  and (select unit_id from inserted)='20000000-0000-0000-0000-000000000001');
+  and (select unit_id from inserted)='20000000-0000-0000-0000-000000000006');
 with inserted as (
   insert into public.applications(
     listing_id, applicant_id, form_version_id, form_snapshot, client_submission_id,
@@ -558,18 +560,28 @@ with inserted as (
 )
 select pg_temp.check_true('application null unit normalized from multi-unit listing',
   (select property_id from inserted)='10000000-0000-0000-0000-000000000002'
-  and (select unit_id from inserted)='20000000-0000-0000-0000-000000000001');
+  and (select unit_id from inserted)='20000000-0000-0000-0000-000000000006');
+
+-- Use a separate vacant whole-home property for marketing; the original has
+-- an active tenancy for the message and RLS checks above.
+select pg_temp.back_postgres();
+insert into public.properties(id,owner_id,name,layout_mode,city,state,country)
+values ('10000000-0000-0000-0000-000000000005','00000000-0000-0000-0000-000000000101','Whole Vacant','whole_home','Testville','TS','US');
+-- Resident invitation access uses an active, undated tenancy. It is not a
+-- formal lease and must not suppress marketing for the same home.
+insert into public.tenancies(id,property_id,unit_id,status)
+values ('30000000-0000-0000-0000-000000000005','10000000-0000-0000-0000-000000000005',null,'active');
 
 -- A whole-home listing/application stays at property scope without a Unit row.
 select pg_temp.become('00000000-0000-0000-0000-000000000101');
 with created as (
-  select * from public.create_listing(null, '{}'::jsonb, '10000000-0000-0000-0000-000000000001')
+  select * from public.create_listing(null, '{}'::jsonb, '10000000-0000-0000-0000-000000000005')
 ), stored as (
   insert into scope_fixtures(key,id) select 'listing_whole', id from created returning 1
 )
 select pg_temp.check_true('whole_home listing created with null unit',
   (select count(*) from stored)=1
-  and (select property_id from created)='10000000-0000-0000-0000-000000000001'
+  and (select property_id from created)='10000000-0000-0000-0000-000000000005'
   and (select unit_id from created) is null);
 select pg_temp.expect_success('owner saves whole-home listing', $$
   select public.save_listing((select id from scope_fixtures where key='listing_whole'),
@@ -588,7 +600,7 @@ with submitted as (
 )
 select pg_temp.check_true('whole_home application inherits null unit and property',
   (select count(*) from stored)=1
-  and (select property_id from submitted)='10000000-0000-0000-0000-000000000001'
+  and (select property_id from submitted)='10000000-0000-0000-0000-000000000005'
   and (select unit_id from submitted) is null);
 
 select pg_temp.become('00000000-0000-0000-0000-000000000101');
@@ -616,7 +628,7 @@ with accepted as (
 )
 select pg_temp.check_true('accepted whole-home application invitation returns null unit',
   (select count(*) from stored)=1
-  and (select property_id from accepted)='10000000-0000-0000-0000-000000000001'
+  and (select property_id from accepted)='10000000-0000-0000-0000-000000000005'
   and (select unit_id from accepted) is null);
 select pg_temp.back_postgres();
 select pg_temp.check_true('accepted whole-home application created matching null-unit tenancy', exists(
@@ -628,6 +640,35 @@ select pg_temp.check_true('accepted whole-home application created matching null
     and i.status='accepted' and i.accepted_by=tm.user_id
     and t.property_id=i.property_id and t.unit_id is null and t.status='active'
 ));
+select pg_temp.check_true('accepted application invitation closes whole-home marketing', exists(
+  select 1 from public.listings
+  where id=(select id from scope_fixtures where key='listing_whole')
+    and status='rented' and rented_at is not null
+));
+select pg_temp.expect_scope_error('accepted application-invitation tenancy blocks new applications', $$
+  insert into public.applications(id,listing_id,applicant_id,form_version_id,form_snapshot,answers,client_submission_id,status)
+  values ('63000000-0000-0000-0000-000000000099',
+    (select id from scope_fixtures where key='listing_whole'),
+    '00000000-0000-0000-0000-000000000106',
+    '62000000-0000-0000-0000-000000000001','{"fields":[]}'::jsonb,'{}'::jsonb,
+    '73000000-0000-0000-0000-000000000099','new')
+$$);
+select pg_temp.expect_scope_error('accepted application-invitation tenancy blocks new inquiries', $$
+  insert into public.market_inquiries(listing_id,applicant_id,listing_title)
+  values ((select id from scope_fixtures where key='listing_whole'),
+    '00000000-0000-0000-0000-000000000106','Whole test home')
+$$);
+select pg_temp.expect_scope_error('leased whole-home listing cannot be republished', $$
+  update public.listings set status='published'
+  where id=(select id from scope_fixtures where key='listing_whole')
+$$);
+update public.tenant_members set status='removed'
+where tenancy_id=(select id from scope_fixtures where key='application_accepted_tenancy')
+  and user_id='00000000-0000-0000-0000-000000000104';
+select pg_temp.expect_scope_error('removed applicant membership does not make lease informal', $$
+  update public.listings set status='published'
+  where id=(select id from scope_fixtures where key='listing_whole')
+$$);
 
 -- A tenant cannot read another tenancy conversation.
 select pg_temp.become('00000000-0000-0000-0000-000000000102');

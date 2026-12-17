@@ -29,9 +29,12 @@ const grants: ProfileGrant[] = [
   { id: 'grant-guide', profile_item_id: 'item-guide', tenancy_id: 'tenancy-a', member_id: null, revoked_at: null },
 ];
 
-function renderPanel() {
-  return render(<I18nProvider><LandlordVisibility unitId="unit-a" initialTenancyId="tenancy-a" /></I18nProvider>);
+function renderPanel(unitId: string | null = 'unit-a') {
+  return render(<I18nProvider><LandlordVisibility propertyId="property-a" unitId={unitId} initialTenancyId="tenancy-a" /></I18nProvider>);
 }
+
+const unitScope = { propertyId: 'property-a', unitId: 'unit-a' } as const;
+const propertyScope = { propertyId: 'property-a', unitId: null } as const;
 
 describe('landlord item visibility', () => {
   beforeEach(() => {
@@ -53,6 +56,9 @@ describe('landlord item visibility', () => {
   it('shows actual shared state and never renders switches for financial or private notes', async () => {
     renderPanel();
     const guide = await screen.findByRole('switch', { name: 'Share Arrival guide with a long title' });
+    expect(listActiveTenancies).toHaveBeenCalledWith(unitScope);
+    expect(listLandlordItems).toHaveBeenCalledWith(unitScope);
+    await waitFor(() => expect(listItemGrants).toHaveBeenCalledWith(unitScope, 'tenancy-a'));
     expect(guide).toBeChecked();
     expect(screen.getByRole('switch', { name: 'Share Water heater warranty' })).not.toBeChecked();
     expect(screen.queryByRole('switch', { name: /Mortgage statement/ })).not.toBeInTheDocument();
@@ -93,6 +99,21 @@ describe('landlord item visibility', () => {
     expect(setItemGrant).not.toHaveBeenCalled();
     expect(await screen.findByRole('status')).toHaveTextContent('shared with everyone on the lease');
     expect(screen.queryByRole('button', { name: 'Hide all' })).not.toBeInTheDocument();
+  });
+
+  it('loads and manages explicit property-level sharing for a whole home', async () => {
+    const user = userEvent.setup();
+    renderPanel(null);
+    const warranty = await screen.findByRole('switch', { name: 'Share Water heater warranty' });
+
+    expect(listActiveTenancies).toHaveBeenCalledWith(propertyScope);
+    expect(listLandlordItems).toHaveBeenCalledWith(propertyScope);
+    await waitFor(() => expect(listItemGrants).toHaveBeenCalledWith(propertyScope, 'tenancy-a'));
+
+    await user.click(warranty);
+    await waitFor(() => expect(setItemGrant).toHaveBeenCalledWith('item-warranty', 'tenancy-a', true, null));
+    await user.click(screen.getByRole('button', { name: 'Recommended essentials' }));
+    await waitFor(() => expect(setUnitGrants).toHaveBeenCalledWith(null, 'tenancy-a', 'recommended'));
   });
 
   it('does not offer sharing before an active tenancy exists', async () => {
