@@ -8,6 +8,8 @@
           { "/": "/invite", "caseSensitive": false },
           { "/": "/invite/*", "caseSensitive": false },
           { "/": "/invite.html", "caseSensitive": false },
+          { "/": "/auth/callback", "caseSensitive": false },
+          { "/": "/auth/callback/*", "caseSensitive": false },
           { "/": "/", "query": { "invite_callback": "1" } }
         ]
       }
