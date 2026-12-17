@@ -593,7 +593,7 @@ struct PropertyWorkspaceView: View {
                 }
 
                 if invitationData != nil && model.canManageTenantAccess {
-                    tenantAccessEntry(unit)
+                    tenantAccessEntry(unit: unit)
                 }
                 if let profileVisibilityData, model.canManageTenantAccess {
                     profileVisibilityEntry(unit, service: profileVisibilityData)
@@ -1725,6 +1725,10 @@ struct PropertyWorkspaceView: View {
         VStack(alignment: .leading, spacing: 14) {
             propertyListingsEntry
 
+            if invitationData != nil, model.canManageTenantAccess, model.isWholeHomeLayout {
+                tenantAccessEntry(unit: nil)
+            }
+
             if let propertyV2Data = propertyData as? PropertyV2DataServicing,
                let property = model.selectedProperty {
                 NavigationLink {
@@ -1973,13 +1977,16 @@ struct PropertyWorkspaceView: View {
         }
     }
 
-    private func tenantAccessEntry(_ unit: UnitRecord) -> some View {
-        NavigationLink {
+    private func tenantAccessEntry(unit: UnitRecord?) -> some View {
+        let isWholeHome = unit == nil && model.isWholeHomeLayout
+        let scopeName = unit?.name ?? model.selectedProperty?.name
+        return NavigationLink {
             if let invitationData {
                 TenantAccessView(
                     propertyId: model.selectedPropertyId,
-                    unitId: unit.id,
-                    unitName: unit.name,
+                    unitId: unit?.id,
+                    unitName: scopeName,
+                    propertyName: model.selectedProperty?.name ?? "",
                     service: invitationData,
                     auth: app.session.auth,
                     tokenProvider: tokenProvider,
@@ -1999,14 +2006,18 @@ struct PropertyWorkspaceView: View {
                     Text(app.text(.invitationTitle))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Color.hpInk)
-                    Text(app.text(.invitationUnitEntrySubtitle))
+                    Text(isWholeHome
+                         ? L10n.text(app.language, zh: "整套住宅直接邀请租客，无需创建单元", en: "Invite tenants to the whole home without creating a unit")
+                         : app.text(.invitationUnitEntrySubtitle))
                         .font(.caption2)
                         .foregroundStyle(Color.hpMuted)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(unit.name)
-                        .font(.caption2)
-                        .foregroundStyle(Color.hpSubtle)
-                        .fixedSize(horizontal: false, vertical: true)
+                    if let scopeName {
+                        Text(scopeName)
+                            .font(.caption2)
+                            .foregroundStyle(Color.hpSubtle)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
                 Spacer(minLength: 8)
                 Image(systemName: "chevron.right")

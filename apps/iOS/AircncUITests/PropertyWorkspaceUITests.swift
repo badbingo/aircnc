@@ -524,6 +524,17 @@ final class PropertyWorkspaceUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["整套住宅档案"].waitForExistence(timeout: 4))
         XCTAssertFalse(app.staticTexts["房产公共 / 全部档案"].exists)
         XCTAssertFalse(app.staticTexts["选择一个单元，查看照片、租客可见资料和私有房屋记录。"].exists)
+
+        let tenantAccess = app.buttons["property.tenant-access"].firstMatch
+        reveal(tenantAccess, in: app)
+        XCTAssertTrue(tenantAccess.waitForExistence(timeout: 5), "Whole-home landlords must see tenant invitations without creating a unit")
+        tenantAccess.tap()
+        XCTAssertTrue(app.textFields["invitation.email-field"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Courtyard House"].firstMatch.waitForExistence(timeout: 5))
+        app.buttons["invitation.back"].tap()
+        let discard = app.buttons["unsaved.discard"].firstMatch
+        if discard.waitForExistence(timeout: 2) { discard.tap() }
+        XCTAssertTrue(tenantAccess.waitForExistence(timeout: 8), "Back should return to the whole-home workspace")
         capture("r3-whole-home-details")
 
         let maintenanceSection = app.buttons["property.section.maintenance"].firstMatch

@@ -184,10 +184,14 @@ struct TenantAccessView: View {
                 app.language,
                 zh: model.offerMode
                     ? "用于正式招租：包含租金、押金、租期和房屋规则；房客必须查看并接受这份固定版本。"
-                    : "仅开通该单元的房客访问，不包含租金、租期、押金或规则接受快照；正式招租请选择出租要约。",
+                    : (model.unitId == nil
+                       ? "仅开通该住宅的房客访问，不包含租金、租期、押金或规则接受快照；正式招租请选择出租要约。"
+                       : "仅开通该单元的房客访问，不包含租金、租期、押金或规则接受快照；正式招租请选择出租要约。"),
                 en: model.offerMode
                     ? "For a real tenancy: rent, deposit, lease dates and house rules. The tenant must review and accept this exact snapshot."
-                    : "Grants home access only, without rent, lease dates, deposit or a rules-acceptance snapshot. Use Rental offer for a real tenancy."
+                    : (model.unitId == nil
+                       ? "Grants home access only, without rent, lease dates, deposit or a rules-acceptance snapshot. Use Rental offer for a real tenancy."
+                       : "Grants unit access only, without rent, lease dates, deposit or a rules-acceptance snapshot. Use Rental offer for a real tenancy.")
             ))
             .font(.caption2)
             .foregroundStyle(Color.hpMuted)
@@ -501,7 +505,9 @@ struct TenantAccessView: View {
             if model.isLoading && model.invitations.isEmpty {
                 ProgressView().tint(Color.hpGreen)
             } else if model.invitations.isEmpty {
-                Text(app.text(.invitationEmpty))
+                Text(model.unitId == nil
+                     ? L10n.text(app.language, zh: "该住宅还没有邀请。", en: "No invitations for this home yet.")
+                     : app.text(.invitationEmpty))
                     .font(.caption)
                     .foregroundStyle(Color.hpMuted)
                     .fixedSize(horizontal: false, vertical: true)
