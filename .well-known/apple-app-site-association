@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["2TA7D74458.com.jnostudio.aircnc"],
+        "components": [
+          { "/": "/invite", "caseSensitive": false },
+          { "/": "/invite/*", "caseSensitive": false },
+          { "/": "/invite.html", "caseSensitive": false },
+          { "/": "/auth/callback", "caseSensitive": false },
+          { "/": "/auth/callback/*", "caseSensitive": false },
+          { "/": "/", "query": { "invite_callback": "1" } }
+        ]
+      }
+    ]
+  }
+}
