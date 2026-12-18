@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · Aircnc</title>
+  <meta name="description" content="Aircnc Support — get help with your account, properties, invitations, maintenance, and Landlord Connect subscriptions.">
+  <meta name="theme-color" content="#f5f4ef">
+  <link rel="canonical" href="https://aircnc.cc/support">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <style>
+    :root {
+      --bg: #f5f4ef;
+      --card: #ffffff;
+      --ink: #1c2a24;
+      --muted: #64716a;
+      --accent: #1f5b40;
+      --line: #e4e7e2;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    a { color: var(--accent); }
+    .page-header {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .back-link { color: var(--muted); text-decoration: none; font-size: 13px; }
+    .back-link:hover { color: var(--ink); }
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 8px 20px 48px; }
+    .support-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 34px 38px 38px;
+      box-shadow: 0 18px 50px rgba(28, 42, 36, 0.06);
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 8px 0 6px; font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; }
+    .lead { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+    h2 { margin: 28px 0 10px; font-size: 18px; line-height: 1.35; }
+    p { margin: 0 0 12px; }
+    .contact-box {
+      margin-top: 8px;
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f1f6f2;
+    }
+    .contact-box h2 { margin-top: 0; }
+    .contact-box p:last-child { margin-bottom: 0; }
+    .faq {
+      border-top: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    .faq:first-of-type { border-top: 0; padding-top: 4px; }
+    .faq h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.4; }
+    .faq p { margin: 0; color: #435149; font-size: 14.5px; }
+    .contact-box + .faq { margin-top: 24px; }
+    footer {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 20px 34px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    [hidden] { display: none !important; }
+    @media (max-width: 640px) {
+      .page-header { padding-top: 18px; }
+      .back-link { display: none; }
+      main { padding: 4px 14px 36px; }
+      .support-card { padding: 24px 20px 26px; border-radius: 14px; }
+      h1 { font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <a class="brand" href="/" aria-label="Aircnc home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Aircnc</span>
+    </a>
+    <div class="header-actions">
+      <a class="back-link" href="/" data-en>Back to Aircnc</a>
+      <a class="back-link" href="/" data-zh hidden>返回 Aircnc</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang-button="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang-button="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="support-card" data-support-lang="en">
+      <div class="eyebrow">Help</div>
+      <h1>Support</h1>
+      <p class="lead">Need help with Aircnc? Find answers to common questions below, or contact us directly.</p>
+
+      <div class="contact-box">
+        <h2>Contact Support</h2>
+        <p>Email: <a href="mailto:owenjass@gmail.com?subject=Aircnc%20Support">owenjass@gmail.com</a></p>
+        <p>Please include the email on your account, the device you are using, and a short description or screenshot of the issue so we can help faster.</p>
+      </div>
+
+      <div class="faq">
+        <h3>How do I sign in?</h3>
+        <p>Aircnc uses passwordless email sign-in. Enter your email address, tap Continue, and enter the verification code sent to your inbox. Check your spam folder if it does not arrive within a few minutes.</p>
+      </div>
+
+      <div class="faq">
+        <h3>How do landlords and tenants connect?</h3>
+        <p>Landlords create properties and units, then send a tenant invitation or rental offer. Tenants open the invitation link to view the shared home details and accept. Both sides can then message and track maintenance requests in the same workspace.</p>
+      </div>
+
+      <div class="faq">
+        <h3>How do I manage or cancel Landlord Connect?</h3>
+        <p>Landlord Connect is an auto-renewable subscription billed through your Apple ID. You can manage or cancel it in your device’s Apple ID subscription settings. You can also use “Restore purchases” in the Aircnc paywall to restore an active subscription.</p>
+      </div>
+
+      <div class="faq">
+        <h3>What is included in the free version?</h3>
+        <p>Free landlords can manage their properties and publish rental listings. Eligible tenant invitations, rental offers, inquiry replies, and application processing require Landlord Connect. Aircnc is always free for tenants.</p>
+      </div>
+
+      <div class="faq">
+        <h3>How do I delete my account or data?</h3>
+        <p>You can use the account deletion option in the app where available, or email us at <a href="mailto:owenjass@gmail.com">owenjass@gmail.com</a> from the email address on your account. See our <a href="/privacy">Privacy Policy</a> for details about data requests.</p>
+      </div>
+
+      <div class="faq">
+        <h3>Something is not working. How do I report it?</h3>
+        <p>Email us with the steps to reproduce the problem, when it happened, your device model, and your app version. Screenshots or screen recordings are very helpful. We will review your report and follow up as soon as we can.</p>
+      </div>
+    </article>
+
+    <article class="support-card" data-support-lang="zh" hidden>
+      <div class="eyebrow">帮助中心</div>
+      <h1>支持</h1>
+      <p class="lead">使用 Aircnc 遇到问题？可以先查看常见问题，也可以直接联系我们。</p>
+
+      <div class="contact-box">
+        <h2>联系支持</h2>
+        <p>邮箱：<a href="mailto:owenjass@gmail.com?subject=Aircnc%20Support">owenjass@gmail.com</a></p>
+        <p>请提供你账号使用的邮箱、使用的设备，以及问题的简短描述或截图，方便我们尽快处理。</p>
+      </div>
+
+      <div class="faq">
+        <h3>如何登录？</h3>
+        <p>Aircnc 使用免密码邮箱登录。输入邮箱地址并点击继续，然后输入发送到你邮箱的验证码。如果几分钟内没有收到，请检查垃圾邮件文件夹。</p>
+      </div>
+
+      <div class="faq">
+        <h3>房东和房客如何建立联系？</h3>
+        <p>房东创建房产和出租单元后，可以发送房客邀请或租赁要约。房客打开邀请链接查看共享房屋资料并接受，之后双方可以在同一个工作区中沟通和跟踪维修请求。</p>
+      </div>
+
+      <div class="faq">
+        <h3>如何管理或取消 Landlord Connect 订阅？</h3>
+        <p>Landlord Connect 是通过 Apple ID 扣费的自动续期订阅。你可以在设备的 Apple ID 订阅设置中管理和取消。也可以在 Aircnc 付费墙中使用“恢复购买”恢复已生效的订阅。</p>
+      </div>
+
+      <div class="faq">
+        <h3>免费版包含哪些功能？</h3>
+        <p>免费房东可以管理房产并发布出租房源。房客邀请、租赁要约、回复咨询以及处理申请等高级功能需要订阅 Landlord Connect。房客始终可以免费使用 Aircnc。</p>
+      </div>
+
+      <div class="faq">
+        <h3>如何删除账号或数据？</h3>
+        <p>可以使用 App 内的账号删除功能（如可用），或使用账号邮箱发送邮件至 <a href="mailto:owenjass@gmail.com">owenjass@gmail.com</a>。数据请求详情请查看<a href="/privacy">隐私政策</a>。</p>
+      </div>
+
+      <div class="faq">
+        <h3>功能异常如何反馈？</h3>
+        <p>请发送邮件说明问题复现步骤、发生时间、设备型号和应用版本。附上截图或录屏会更有帮助。我们会查看你的反馈并尽快跟进。</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>© 2026 Aircnc</span>
+    <span data-en><a href="/">Home</a> · <a href="/privacy">Privacy Policy</a></span>
+    <span data-zh hidden><a href="/">首页</a> · <a href="/privacy">隐私政策</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('[data-lang-button]');
+      var articles = document.querySelectorAll('[data-support-lang]');
+      var enNodes = document.querySelectorAll('[data-en]');
+      var zhNodes = document.querySelectorAll('[data-zh]');
+      function setLanguage(lang) {
+        var isZh = lang === 'zh';
+        document.documentElement.lang = isZh ? 'zh-Hans' : 'en';
+        document.title = isZh ? '支持 · Aircnc' : 'Support · Aircnc';
+        articles.forEach(function (article) {
+          article.hidden = article.getAttribute('data-support-lang') !== lang;
+        });
+        enNodes.forEach(function (node) {
+          node.hidden = isZh;
+        });
+        zhNodes.forEach(function (node) {
+          node.hidden = !isZh;
+        });
+        buttons.forEach(function (button) {
+          button.setAttribute('aria-pressed', String(button.getAttribute('data-lang-button') === lang));
+        });
+      }
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          setLanguage(button.getAttribute('data-lang-button') || 'en');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
